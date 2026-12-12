@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explanations That Feel Right · Toygar Tanyel</title>
+<meta name="description" content="A language model has learned our explanations without their origins. Which one it gives us depends partly on what feels right to us.">
+<link rel="canonical" href="https://tanyelai.github.io/essays/explanations-that-feel-right">
+<meta property="og:title" content="Explanations That Feel Right · Toygar Tanyel">
+<meta property="og:description" content="A language model has learned our explanations without their origins. Which one it gives us depends partly on what feels right to us.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toygar Tanyel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<link rel="icon" href="/assets/favicon.png?v=4" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=22">
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("lang");if(t)d.setAttribute("data-theme",t);if(l)d.setAttribute("data-lang",l)}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="col site-head-inner">
+    <a class="site-home" href="/" aria-label="Home" title="Home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.6 10.6 12 3.8l8.4 6.8"></path>
+        <path d="M5.9 9v10.4a.9.9 0 0 0 .9.9h3.5v-5.6h3.4v5.6h3.5a.9.9 0 0 0 .9-.9V9"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/research">Research</a>
+      <a href="/publications">Publications</a>
+      <a href="/path">Path</a>
+      <a href="/essays/" aria-current="page">Essays</a>
+      <a href="/cv.pdf">CV</a>
+    </nav>
+    <span class="nav-tools">
+      <button class="toggle lang-toggle" type="button" aria-label="Yazıları Türkçe oku">
+        <span class="to-tr">TR</span><span class="to-en">EN</span>
+      </button>
+      <button class="toggle theme-toggle" type="button" aria-label="Switch to the dark theme">
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 13.6A8.6 8.6 0 1 1 10.4 3.2a6.7 6.7 0 0 0 10.4 10.4z"></path>
+        </svg>
+        <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.2v2.1M12 19.7v2.1M4.5 4.5l1.5 1.5M18 18l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.5 19.5L6 18M18 6l1.5-1.5"></path>
+        </svg>
+      </button>
+    </span>
+  </div>
+</header>
+
+<main class="page page--narrow">
+  <article class="article">
+
+    <p class="note-date">
+      <span data-lang="en">12 December 2026</span><span data-lang="tr">12 Aralık 2026</span>
+    </p>
+    <h1 class="article-title">
+      <span data-lang="en">Explanations That Feel Right</span><span data-lang="tr">Doğru Gelen Açıklamalar</span>
+    </h1>
+
+    <div class="article-body article-body--long" data-lang="en" lang="en">
+      <h2>Drawing a bicycle</h2>
+      <p>Can you draw a bicycle? Not a beautiful one, just one that would work. Most of us would say yes without a second thought. We&rsquo;ve ridden one, and we&rsquo;ve seen thousands.</p>
+
+      <p>The psychologist Rebecca Lawson put this to the test. She gave people a sketch of a bicycle with parts missing and asked them to add the frame, the pedals and the chain. Most of them could ride. Many of them still drew a bicycle that couldn&rsquo;t work. Some ran the chain around both wheels, so it would have to stretch every time the rider turned the handlebars. Afterwards one of them said, &ldquo;I think I know less than I thought.&rdquo;</p>
+
+      <p>I like that sentence. It&rsquo;s the feeling of understanding catching up with the drawing. Before the pencil touched the paper, the feeling said &ldquo;I know this.&rdquo; What it was really answering to was familiarity. They knew a bicycle when they saw one.</p>
+
+      <h2>A model that has never ridden</h2>
+      <p>Now think of a language model. It stands in the opposite place. It has never ridden a bicycle, but as Lawson&rsquo;s riders show, riding doesn&rsquo;t bring an explanation with it anyway. What a model has is the explanations themselves. It has learned from a great deal of what people have written about bicycles, the physics included. Ask it how a bicycle works and you&rsquo;ll get a clear answer in plain words.</p>
+
+      <p>So its difficulty, if it has one, isn&rsquo;t ignorance. The question I want to ask is a different one. When a model explains something to us, what shapes the explanation, the world or us?</p>
+
+      <h2>How the bicycle got its explanation</h2>
+      <p>Science has met this question before, and the bicycle is a good example. Push a moving bicycle with no one on it, and it steers itself back upright. Why? For a long time the common view was that the spinning front wheel works like a gyroscope, or that the wheel trails behind the steering axis like the caster on a shopping cart. Both are easy to picture.</p>
+
+      <p>In 2011 a group of engineers built a bicycle with both effects removed. They added extra wheels spinning the other way to cancel the gyroscope, and moved the front wheel&rsquo;s contact with the ground ahead of the steering axis. Pushed sideways, it still recovered and rolled on upright. So neither effect is needed. What keeps a bicycle up is a mix of things, such as where the front mass sits and how far the steering axis is tilted, working together in ways that don&rsquo;t fit in a single picture.</p>
+
+      <p>What I like here is who corrected whom. The easy picture was corrected by the world, through calculations and a machine that could have failed, and against what we found easy to imagine.</p>
+
+      <h2>The told world</h2>
+      <p>A model&rsquo;s explanations don&rsquo;t get corrected like that. To see why, look at where they come from.</p>
+
+      <p>Every explanation of the bicycle that was ever written began with someone. Some had tried the thing, some had worked it out, and some had only heard about it. A model learns from all of them at once. The philosopher Cameron Buckner has a good name for the result. He calls language models &ldquo;agent smoothies,&rdquo; blended from tens of millions of documents written by very different people. In a smoothie you can&rsquo;t tell which fruit was which. The accounts stay, and where they came from is lost.</p>
+
+      <p>People forget where they learned things too. But a person&rsquo;s account began somewhere, and sometimes you can go and check. A model&rsquo;s account began everywhere at once. I&rsquo;ll call this <em>the told world</em>. It&rsquo;s everything people have written, as a learner receives it, accounts without their origins.</p>
+
+      <p>So which account from the told world does a model give?</p>
+
+      <h2>Who checks the explanation</h2>
+      <p>Part of the answer is the told world itself. An account that was written down many times is more likely to come out.</p>
+
+      <p>Part of it is testing. Where answers can be checked, as in mathematics and programming, models are trained on whether their answers pass a test, such as whether the code they write runs correctly. But a test checks the answer. It doesn&rsquo;t check the account of why the answer is right.</p>
+
+      <p>The rest is us. Models are also tuned on people&rsquo;s ratings of their answers, either directly or through another model trained to predict those ratings. A rating mixes two things: whether the answer was correct, and whether it felt right to the person who read it.</p>
+
+      <p>Put these together and you have the point of this essay. When it comes to explanations, the reader&rsquo;s feeling of having understood has become one of the signals that decide which explanations a model learns to give. The feeling we use to check explanations is now training the explanations we check with it.</p>
+
+      <h2>A signal to stop</h2>
+      <p>Why is that a problem? The philosopher C. Thi Nguyen has a beautiful essay on this, &ldquo;The Seductions of Clarity.&rdquo; His point is that the sense of clarity works as a signal to stop. When something feels clear, we take that as a sign that we&rsquo;ve thought enough. This makes clarity easy to fake. Someone who wants to manipulate us has an advantage, because they are, in his words, &ldquo;unburdened by the constraints of truth.&rdquo; And it doesn&rsquo;t even take a manipulator. A system of ideas can survive and spread simply because it feels clear.</p>
+
+      <p>Nguyen compares the sense of clarity to sugar. Trusting it may once have been a good habit, but now we&rsquo;re surrounded by clarity designed to exploit it. So he suggests we learn to be suspicious of ideas that &ldquo;go down just a little too sweetly.&rdquo;</p>
+
+      <p>A model tuned on ratings belongs to the second kind of case. Nobody is trying to seduce anyone. Still, answer by answer, its explanations are shaped toward the very feeling that tells us to stop asking. Here Nguyen&rsquo;s advice runs into trouble. An explainer trained on sweetness is sweet every time. So our suspicion either fires at everything the model says, and then the model is useless, or it goes quiet.</p>
+
+      <h2>Why we don&rsquo;t notice</h2>
+      <p>You might think we would notice. I don&rsquo;t think we do, for three reasons.</p>
+
+      <p>The first is that the explanations come in our own language and in familiar terms. In his famous essay on what it is like to be a bat, Thomas Nagel says that philosophers share &ldquo;the general human weakness for explanations of what is incomprehensible in terms suited for what is familiar and well understood, though entirely different.&rdquo; We all share it, and a model speaks in exactly those terms.</p>
+
+      <p>The second is that asking the model doesn&rsquo;t help. Ask it how it knows, and you get another explanation. That explanation can justify the answer without being what produced it.</p>
+
+      <p>The third is that the words carry no mark of where they came from. Turkish is interesting here. In Turkish you have to say, in the past tense, how you came to know. &ldquo;Geldi&rdquo; means that someone came, and that you saw this happen or count it as your own knowledge. &ldquo;Gelmiş&rdquo; means the same, but as something you heard or inferred. English asks for no such mark, and a model that learned English learned its silences along with its words.</p>
+
+      <h2>Isn&rsquo;t a person the same?</h2>
+      <p>There&rsquo;s a fair objection here. Aren&rsquo;t people like this too? Isn&rsquo;t every teacher, every writer, under the same pull to sound clear?</p>
+
+      <p>They are. And it wouldn&rsquo;t be fair to compare a model with a century of science. The fair comparison is with one person who explains for a living.</p>
+
+      <p>Plato wrote a dialogue about such a person. Ion recited Homer and explained him to audiences, and he was sure he did it better than anyone, on two grounds: &ldquo;I am conscious in my own self, and the world agrees with me.&rdquo; He also watched his audience closely, because, as he puts it, &ldquo;if I make them cry I myself shall laugh, and if I make them laugh I myself shall cry when the time of payment arrives.&rdquo;</p>
+
+      <p>Then Socrates has him recite Homer&rsquo;s lines on driving a chariot, and asks who would judge those lines better, Ion or a charioteer. Ion has to answer, &ldquo;The charioteer.&rdquo; The charioteer was not in the audience.</p>
+
+      <p>So people are under the same pressure. What&rsquo;s different for a model is that the selection is done on purpose and at scale. It works on accounts that have lost the difference between trying something and hearing about it. And what comes out speaks in a voice that sounds familiar to everyone at once. Is that a difference in kind, or only in degree? I don&rsquo;t know yet. I think it&rsquo;s the question worth staying with.</p>
+
+      <h2>What I&rsquo;m saying, and what I&rsquo;m not</h2>
+      <p>I&rsquo;m not saying that language models explain badly, or that what they say is false. I&rsquo;m saying that once the feeling of understanding helps choose which explanations a model gives, that feeling tells us less about whether an explanation works than it seems to. And neither we nor the model are in a good position to see which kind of explanation we&rsquo;re getting.</p>
+
+      <p>I could be wrong. If ratings, in practice, tracked whether explanations work as closely as a real test does, the worry would go away. I don&rsquo;t think they do, but that can be checked.</p>
+
+      <p>The bicycle got its explanation because someone built one that could fail. In the told world, the charioteer&rsquo;s words are there, but not the race. And they sound like everyone else&rsquo;s.</p>
+    </div>
+
+    <div class="article-body article-body--long" data-lang="tr" lang="tr">
+      <h2>Bir bisiklet çizmek</h2>
+      <p>Bir bisiklet çizebilir misin? Güzel olması gerekmiyor, sadece gerçekten çalışabilecek bir bisiklet. Çoğumuz hiç düşünmeden evet deriz. Hepimiz bisiklete binmişizdir, binlercesini görmüşüzdür.</p>
+
+      <p>Psikolog Rebecca Lawson tam da bunu denemiş. İnsanlara bazı parçaları eksik bir bisiklet çizimi verip kadroyu, pedalları ve zinciri tamamlamalarını istemiş. Katılımcıların çoğu bisiklet sürebiliyormuş. Buna rağmen birçoğu gerçekte hiç çalışamayacak bisikletler çizmiş. Bazıları zinciri iki tekerleğin etrafından birden dolaştırmış. Öyle bir zincir, gidon her döndüğünde esnemek zorunda kalırdı. Deneyden sonra katılımcılardan biri şöyle demiş: &ldquo;Sanırım düşündüğümden daha az şey biliyorum.&rdquo;</p>
+
+      <p>Bu cümle çok hoşuma gidiyor. İnsanın bildiğini sandığı şeyle kâğıda dökebildiği şey arasındaki mesafeyi tam o anda gördüğünü gösteriyor. Kalem kâğıda değmeden önce içlerindeki his &ldquo;bunu biliyorum&rdquo; diyordu. Oysa o his bilgiye değil, aşinalığa dayanıyordu. Bisikleti görünce tanıyorlardı, o kadar.</p>
+
+      <h2>Hiç bisiklete binmemiş bir model</h2>
+      <p>Şimdi bir dil modelini düşün. Onda durum tam tersi. Hiç bisiklete binmedi, ama Lawson&rsquo;ın deneyinin gösterdiği gibi bisiklet sürebilmek zaten beraberinde bir açıklama getirmiyor. Modelde olan şey açıklamaların kendisi. İnsanların bisiklet hakkında yazdıklarının çok büyük bir kısmından öğrendi, fiziği de dahil. Ona bir bisikletin nasıl çalıştığını sorsan, sade bir dille gayet net bir cevap verir.</p>
+
+      <p>Yani modelin bir derdi varsa, o dert bilgisizlik değil. Benim merak ettiğim başka bir şey. Bir model bize bir şeyi açıkladığında o açıklamayı kim şekillendiriyor, dünya mı, biz mi?</p>
+
+      <h2>Bisikletin açıklaması nasıl bulundu</h2>
+      <p>Bilim bu soruyla daha önce de karşılaştı ve bisiklet bunun güzel bir örneği. Üstünde kimse yokken giden bir bisikleti yandan itersen, kendi kendine gidonunu çevirip toparlanır. Neden? Uzun süre kabul gören açıklama şuydu: ön tekerlek dönerken jiroskop gibi davranıyor, ya da tekerlek, market arabasının tekerleği gibi direksiyon ekseninin arkasından sürükleniyor. İkisini de kafada canlandırmak kolay.</p>
+
+      <p>2011&rsquo;de bir grup mühendis bu iki etkiyi de ortadan kaldırdıkları bir bisiklet yapmış. Jiroskop etkisini sıfırlamak için ters yöne dönen ek tekerlekler takmışlar, ön tekerleğin yere değdiği noktayı da direksiyon ekseninin önüne almışlar. Bisiklet yandan itildiğinde yine toparlanmış ve dik gitmeye devam etmiş. Demek ki iki etkiye de gerek yokmuş. Bisikleti ayakta tutan şey, ön taraftaki ağırlığın nerede durduğu ya da direksiyon ekseninin ne kadar eğik olduğu gibi birçok şeyin bir arada işlemesiymiş. Bu da tek bir resme sığacak bir şey değil.</p>
+
+      <p>Benim burada hoşuma giden, kimin kimi düzelttiği. Kafamızdaki kolay resmi dünya düzeltti. Hesaplar ve pekâlâ başarısız olabilecek bir makine, hayal etmesi kolay olana rağmen doğruyu gösterdi.</p>
+
+      <h2>Anlatılan dünya</h2>
+      <p>Bir modelin açıklamaları böyle düzelmiyor. Nedenini görmek için bu açıklamaların nereden geldiğine bakalım.</p>
+
+      <p>Bisiklet hakkında yazılmış her açıklama birinden çıktı. Kimi bizzat denemişti, kimi oturup kafa yormuştu, kimi de sadece duymuştu. Model hepsinden aynı anda öğreniyor. Filozof Cameron Buckner&rsquo;ın bunun için güzel bir benzetmesi var. Dil modellerine &ldquo;agent smoothie&rdquo; diyor, yani birbirinden çok farklı insanların yazdığı on milyonlarca belgenin blenderdan geçirilmiş hali. Smoothie&rsquo;de hangi tadın hangi meyveden geldiğini ayırt edemezsin. Anlatılanlar kalıyor, nereden geldikleri kayboluyor.</p>
+
+      <p>İnsanlar da bir şeyi nereden öğrendiklerini unutur. Ama bir insanın anlattığı şey bir yerden çıkmıştır ve bazen gidip bakabilirsin. Modelinki ise aynı anda her yerden çıkıyor. Ben buna <em>anlatılan dünya</em> diyorum. İnsanların yazdığı her şey, öğrenene ulaştığı haliyle, yani kaynağını yitirmiş anlatımlar.</p>
+
+      <p>Peki model bu anlatılan dünyadan hangi açıklamayı seçip veriyor?</p>
+
+      <h2>Açıklamayı kim kontrol ediyor</h2>
+      <p>Cevabın bir kısmı anlatılan dünyanın kendisinde. Bir anlatım ne kadar çok yazılmışsa, karşına çıkma ihtimali de o kadar yüksek.</p>
+
+      <p>Bir kısmı testlerde. Matematik ya da programlama gibi cevabın kontrol edilebildiği alanlarda modeller, cevaplarının bir testi geçip geçmediğine göre eğitiliyor. Mesela yazdıkları kod doğru çalışıyor mu, ona bakılıyor. Ama test cevabı kontrol ediyor, cevabın neden doğru olduğunu anlatan açıklamayı değil.</p>
+
+      <p>Gerisi de biziz. Modeller, insanların cevaplarına verdiği puanlarla da ince ayardan geçiriliyor. Bazen doğrudan, bazen de bu puanları tahmin etmeyi öğrenmiş başka bir model aracılığıyla. Bir puanın içinde iki şey birbirine karışır: cevap doğru muydu, bir de okuyana doğru geldi mi?</p>
+
+      <p>Bunları yan yana koyunca bu yazıda asıl söylemek istediğim şey ortaya çıkıyor. İş açıklamaya gelince, okurun &ldquo;anladım&rdquo; hissi, bir modelin hangi açıklamaları vermeyi öğreneceğini belirleyen sinyallerden biri haline geldi. Yani açıklamaları sınamak için kullandığımız his, artık o hisle sınadığımız açıklamaları eğitiyor.</p>
+
+      <h2>&ldquo;Dur&rdquo; işareti</h2>
+      <p>Peki bunun nesi sorun? Filozof C. Thi Nguyen&rsquo;in bu konuda çok güzel bir yazısı var, adı &ldquo;The Seductions of Clarity&rdquo;, yani netliğin cazibesi. Nguyen&rsquo;e göre netlik hissi bir tür &ldquo;dur&rdquo; işareti. Bir şey bize net geldiğinde, yeterince düşündüğümüzü varsayıp orada bırakıyoruz. Bu yüzden netliği taklit etmek kolay. Bizi bir yere yönlendirmek isteyen birinin elinde büyük bir avantaj var, çünkü Nguyen&rsquo;in deyişiyle &ldquo;doğruluğun kısıtlarından azade&rdquo;. Üstelik bunun için birinin bilerek kandırmasına bile gerek yok. Bir düşünce sistemi sırf net hissettirdiği için tutunup yayılabiliyor.</p>
+
+      <p>Nguyen netlik hissini şekere benzetiyor. Bir zamanlar bu hisse güvenmek işe yarayan bir alışkanlık olabilirdi. Ama artık etrafımız tam da bu hissi sömürmek için tasarlanmış netliklerle dolu. O yüzden &ldquo;biraz fazla tatlı&rdquo; gelen, biraz fazla kolay yutulan fikirlerden şüphelenmeyi öğrenmemiz gerektiğini söylüyor.</p>
+
+      <p>Puanlarla ayarlanan bir model bu ikinci duruma giriyor. Ortada kimseyi kandırmaya çalışan biri yok. Yine de modelin açıklamaları, her cevapla biraz daha, tam da bize &ldquo;tamam, daha fazla sorma&rdquo; diyen o hisse göre şekilleniyor. Nguyen&rsquo;in önerisi burada işe yaramıyor. Tatlılığa göre eğitilmiş bir anlatıcı her seferinde tatlıdır. Şüphe alarmımız ya modelin söylediği her şeyde çalar, ki o zaman modeli kullanmanın bir anlamı kalmaz, ya da hiç çalmaz.</p>
+
+      <h2>Neden fark etmiyoruz</h2>
+      <p>Bunu fark ederiz diye düşünebilirsin. Bence etmiyoruz. Bunun üç sebebi var.</p>
+
+      <p>Birincisi, açıklamalar kendi dilimizde ve tanıdık kelimelerle geliyor. Thomas Nagel, &ldquo;Yarasa olmak nasıl bir şeydir?&rdquo; diye sorduğu o meşhur makalesinde, filozofların da &ldquo;anlaşılmaz olanı, tanıdık ve iyi anlaşılmış ama bambaşka şeylere uygun terimlerle açıklama yönündeki o genel insani zaafı&rdquo; paylaştığını söyler. Bu zaaf hepimizde var. Model de tam o terimlerle konuşuyor.</p>
+
+      <p>İkincisi, modele sormak da çare değil. &ldquo;Bunu nereden biliyorsun?&rdquo; diye sorsan, karşına bir açıklama daha çıkar. Bu açıklama cevabı haklı çıkarabilir, ama cevabı asıl üreten şey olmayabilir.</p>
+
+      <p>Üçüncüsü, kelimeler nereden geldiklerinin izini taşımıyor. Burada Türkçe ilginç bir şey yapıyor. Geçmişten bahsederken, bunu nereden bildiğini de söylemek zorundasın. &ldquo;Geldi&rdquo; dediğinde ya gelişini görmüşsündür ya da bunu kendi bilgin sayıyorsundur. &ldquo;Gelmiş&rdquo; dediğinde ise bunu birinden duymuşsundur ya da bir yerden çıkarmışsındır. Bu yazıda da okuduğum deneyleri hep &ldquo;-miş&rdquo; ile anlattım, çünkü orada değildim. İngilizcede böyle bir zorunluluk yok, anlatılan dünyanın büyük kısmı da İngilizce. Ondan öğrenen bir model, kelimelerle birlikte o kelimelerin suskunluğunu da öğrendi.</p>
+
+      <h2>İnsan da böyle değil mi?</h2>
+      <p>Burada haklı bir itiraz gelebilir. İnsanlar da böyle değil mi? Her öğretmen, her yazar da net görünmeye çalışmıyor mu?</p>
+
+      <p>Çalışıyor. Zaten bir modeli koca bir yüzyıllık bilimle kıyaslamak da haksızlık olur. Adil olan, onu açıklama yapmayı meslek edinmiş tek bir insanla kıyaslamak.</p>
+
+      <p>Platon&rsquo;un tam da böyle biri hakkında bir diyaloğu var. İon, Homeros&rsquo;u ezberden okuyup dinleyicilere yorumlayan bir rapsod ve bu işi herkesten iyi yaptığından emin. Bunun iki gerekçesi var: &ldquo;Kendi içimde bunun farkındayım, dünya da benimle aynı fikirde.&rdquo; Seyircisini de dikkatle izliyor, çünkü kendi deyişiyle &ldquo;onları ağlatırsam ödeme günü ben gülerim, güldürürsem ben ağlarım.&rdquo;</p>
+
+      <p>Sonra Sokrates ona Homeros&rsquo;un at arabası sürmeyle ilgili dizelerini okutuyor ve soruyor: bu dizeler hakkında kim daha iyi karar verir, sen mi, bir arabacı mı? İon &ldquo;Arabacı&rdquo; demek zorunda kalıyor. Ama arabacı seyirciler arasında değildi.</p>
+
+      <p>Yani insanlar da aynı baskının altında. Modelde farklı olan şu: bu seçim bilerek ve devasa bir ölçekte yapılıyor. Üstelik denemekle duymak arasındaki farkı çoktan kaybetmiş anlatımlar arasından yapılıyor. Ortaya çıkan da herkese aynı anda tanıdık gelen bir sesle konuşuyor. Bu bir nitelik farkı mı, yoksa sadece bir derece farkı mı? Henüz bilmiyorum. Ama bence üzerinde durulması gereken soru tam olarak bu.</p>
+
+      <h2>Ne diyorum, ne demiyorum</h2>
+      <p>Dil modelleri kötü açıklıyor ya da söyledikleri yanlış demiyorum. Dediğim şu: anlama hissi, bir modelin hangi açıklamaları vereceğinin seçimine karıştığı anda, bir açıklamanın gerçekten işe yarayıp yaramadığı hakkında bize sandığımızdan daha az şey söylemeye başlıyor. Üstelik ne biz ne de model, elimizdeki açıklamanın hangi türden olduğunu görebilecek bir yerde duruyoruz.</p>
+
+      <p>Yanılıyor olabilirim. Eğer puanlar pratikte bir açıklamanın işe yarayıp yaramadığını gerçek bir test kadar iyi yakalıyorsa, bu endişenin bir anlamı kalmaz. Öyle olduğunu sanmıyorum, ama bu kontrol edilebilecek bir şey.</p>
+
+      <p>Bisikletin açıklaması, biri başarısız olabilecek bir bisiklet yaptığı için bulundu. Anlatılan dünyada arabacının sözleri var, ama yarışın kendisi yok. Üstelik o sözler de herkesinkine benziyor.</p>
+    </div>
+
+    <section class="article-sources" aria-label="Sources">
+      <h2><span data-lang="en">Sources</span><span data-lang="tr">Kaynaklar</span></h2>
+      <ul>
+      <li>Rebecca Lawson (2006). The science of cycology: Failures to understand how everyday objects work. <i>Memory &amp; Cognition</i> 34(8).</li>
+      <li>J. D. G. Kooijman, J. P. Meijaard, J. M. Papadopoulos, A. Ruina and A. L. Schwab (2011). A bicycle can be self-stable without gyroscopic or caster effects. <i>Science</i> 332(6027).</li>
+      <li>Cameron Buckner (2026). The talking of the bot with itself: Language models for inner speech. In H. Cappelen and R. Sterken (eds.), <i>Communicating with AI: Philosophical Perspectives</i>. Oxford University Press.</li>
+      <li>C. Thi Nguyen (2021). The seductions of clarity. <i>Royal Institute of Philosophy Supplement</i> 89.</li>
+      <li>Thomas Nagel (1974). What is it like to be a bat? <i>The Philosophical Review</i> 83(4).</li>
+      <li>Plato. <i>Ion</i>. Translated by Benjamin Jowett.</li>
+      </ul>
+    </section>
+  </article>
+
+  <footer class="foot">
+    <span><a href="/">Toygar Tanyel</a></span>
+    <span><a href="/essays/"><span data-lang="en">all essays</span><span data-lang="tr">tüm denemeler</span></a></span>
+  </footer>
+</main>
+
+<script src="/assets/site.js?v=22" defer></script>
+
+</body>
+</html>
