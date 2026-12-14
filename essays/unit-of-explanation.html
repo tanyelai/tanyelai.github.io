@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unit of Explanation · Toygar Tanyel</title>
+<meta name="description" content="Neuroscience moved long ago from parts to relations, from regions to networks. The field that tries to understand AI from the inside now stands at the threshold of the same shift.">
+<link rel="canonical" href="https://tanyelai.github.io/essays/unit-of-explanation">
+<meta property="og:title" content="The Unit of Explanation · Toygar Tanyel">
+<meta property="og:description" content="Neuroscience moved long ago from parts to relations, from regions to networks. The field that tries to understand AI from the inside now stands at the threshold of the same shift.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toygar Tanyel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<link rel="icon" href="/assets/favicon.png?v=4" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=22">
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("lang");if(t)d.setAttribute("data-theme",t);if(l)d.setAttribute("data-lang",l)}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="col site-head-inner">
+    <a class="site-home" href="/" aria-label="Home" title="Home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.6 10.6 12 3.8l8.4 6.8"></path>
+        <path d="M5.9 9v10.4a.9.9 0 0 0 .9.9h3.5v-5.6h3.4v5.6h3.5a.9.9 0 0 0 .9-.9V9"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/research">Research</a>
+      <a href="/publications">Publications</a>
+      <a href="/path">Path</a>
+      <a href="/essays/" aria-current="page">Essays</a>
+      <a href="/cv.pdf">CV</a>
+    </nav>
+    <span class="nav-tools">
+      <button class="toggle lang-toggle" type="button" aria-label="Yazıları Türkçe oku">
+        <span class="to-tr">TR</span><span class="to-en">EN</span>
+      </button>
+      <button class="toggle theme-toggle" type="button" aria-label="Switch to the dark theme">
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 13.6A8.6 8.6 0 1 1 10.4 3.2a6.7 6.7 0 0 0 10.4 10.4z"></path>
+        </svg>
+        <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.2v2.1M12 19.7v2.1M4.5 4.5l1.5 1.5M18 18l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.5 19.5L6 18M18 6l1.5-1.5"></path>
+        </svg>
+      </button>
+    </span>
+  </div>
+</header>
+
+<main class="page page--narrow">
+  <article class="article">
+
+    <p class="note-date">
+      <span data-lang="en">18 April 2026</span><span data-lang="tr">18 Nisan 2026</span>
+    </p>
+    <h1 class="article-title">
+      <span data-lang="en">The Unit of Explanation</span><span data-lang="tr">Açıklamanın Birimi</span>
+    </h1>
+
+    <div class="article-body article-body--long" data-lang="en" lang="en">
+      <h2>Starting from a discomfort</h2>
+      <p>Reading about mechanistic interpretability (&ldquo;mech interp&rdquo; for short, inside the field), I keep sensing a strange repetition. Each new paper declares the previous unit of analysis inadequate and puts a slightly larger unit in its place, and in the next paper that unit turns out to be inadequate too.</p>
+
+      <p>First the single neuron. Then the attention head. Then the circuit. Then sparse autoencoder features. Then cross-layer transcoders. With every step we get closer to the &ldquo;whole,&rdquo; but we are always talking about parts.</p>
+
+      <p>This essay is an attempt to look at that discomfort from three angles: mech interp, the field that tries to open up the inside of AI; network neuroscience, which looks inside the brain; and a philosophical thesis that stands between the two. What does &ldquo;connectivity&rdquo; really say, what does it not say, and what could come out of the place where they meet?</p>
+
+      <h2>Neuroscience made the shift twenty years ago</h2>
+      <p>In the 1990s and early 2000s, neuroscience was largely a &ldquo;localizationist&rdquo; discipline. The core of the work was using fMRI to find which region corresponds to which task. Broca&rsquo;s area produces language, the fusiform face area recognizes faces, the hippocampus encodes memory. It is true that this approach &ldquo;works&rdquo; in a sense, and it lies behind many clinical applications.</p>
+
+      <p>But at some point it got stuck. Conditions such as autism, schizophrenia and depression had no single &ldquo;broken region.&rdquo; The brains of patients differed from healthy ones not in their inventory of regions but in the pattern of communication between regions.</p>
+
+      <p>In 2005 Olaf Sporns and colleagues coined the term &ldquo;the human connectome,&rdquo; and the field turned quickly. The unit was no longer the &ldquo;region&rdquo; but the &ldquo;network.&rdquo; In 2009 the Human Connectome Project began. Graph theory became the mainstream mathematics of neuroscience, and modularity, small-worldness, the rich club, hub nodes and path length became routine concepts.</p>
+
+      <p>The findings were surprising. The human brain has a small-world topology, with high clustering and short path lengths. A few highly connected hub regions (most of them in association cortex) hold up the communication of the whole system. The modules are functionally segregated but integrated through the hubs. The brain makes up about 2 percent of the body&rsquo;s weight yet uses about 20 percent of its energy, and a large share of that budget goes to keeping this communication running.</p>
+
+      <p>And most important of all, most psychiatric disorders are now understood as &ldquo;connectopathies.&rdquo; Schizophrenia looks like a disorder of the hubs. Depression is modelled as an imbalance between particular networks. The signature of autism is local over-connectivity and long-range under-connectivity.</p>
+
+      <p>The essence of the shift is simple. The explanatory unit was not the part but the pattern of relations between parts. Not the number of neurons or the anatomy of regions, but the topology of the graph.</p>
+
+      <h2>A brain surgeon&rsquo;s radical reading</h2>
+      <p>Türker Kılıç is a brain surgeon who has performed more than 30,000 brain operations and trained at Harvard. In 2021 he published <i>Yeni Bilim: Bağlantısallık, Yeni Kültür: Yaşamdaşlık</i> (roughly, <i>New Science: Connectivity, New Culture: Living Together</i>). His argument takes the technical findings of network neuroscience and turns them into a philosophical leap.</p>
+
+      <p>His thesis can be read from two ends.</p>
+
+      <p>On one side it is scientific. The assumption that &ldquo;if we study enough neurons, we will understand the brain&rdquo; is wrong. The building block is not the neuron but the pattern of information. My favourite of his examples is this one. Humans have 20,000 genes, bananas have 36,000. What makes us smarter than a banana is not the number of genes but the architecture of the connections between them. The same logic holds for neurons. The move from the suffix &ldquo;-ome&rdquo; (genome, proteome) to &ldquo;-omics&rdquo; (genomics, connectomics) is the linguistic trace of a move from an inventory of parts to the study of relations.</p>
+
+      <p>On the other side it is philosophical. The assumption behind the science of Descartes, Bacon and Newton, that &ldquo;the whole is the sum of its parts,&rdquo; has to be left behind. Kılıç proposes this under the name &ldquo;connective wholeness&rdquo;: what is fundamental is not the parts but the relations of the parts with one another and with the larger whole. And this is a change of ontology, not just a change of method.</p>
+
+      <p>The second half of the book, under the heading &ldquo;yaşamdaşlık&rdquo; (living together), tries to draw an ethical and political conclusion from this ontology. That extension deserves a discussion of its own, so in this essay I keep it in parentheses. The core claim is strong enough on its own: to understand life and mind, the unit has to be the relation, not the part.</p>
+
+      <p>What Kılıç says about neuroscience is not actually new, since network neuroscience has been doing it in practice for twenty years. His contribution is to frame the shift not as a technical finding but as a change of paradigm. And right here an interesting question opens up.</p>
+
+      <h2>And what about AI?</h2>
+      <p>AI, and large language models in particular, is almost by definition a network. The transformer architecture is made entirely of connections. Attention matrices compute the relations between tokens, MLPs transform them, and the residual stream carries everything along. So the object that mech interp studies is already a network.</p>
+
+      <p>One would therefore expect mech interp to work with a network perspective much like neuroscience&rsquo;s. The reality is far messier.</p>
+
+      <p><em>2021&ndash;2023: the early, neuron-centred period.</em> The field&rsquo;s beginning was a bit like nineteenth-century neuroscience. OpenAI&rsquo;s 2021 &ldquo;Multimodal Neurons&rdquo; work claimed that single neurons encode interpretable concepts. Anthropic&rsquo;s 2022 paper &ldquo;Toy Models of Superposition&rdquo; broke this assumption. Models encode far more features than they have neurons, by laying them on top of one another (superposition). So a neuron does not represent &ldquo;one thing&rdquo;; it carries a linear combination of many things.</p>
+
+      <p><em>2022&ndash;2024: the move to circuits.</em> &ldquo;Interpretability in the Wild,&rdquo; published by Wang and colleagues in 2022, mapped how a circuit of 26 attention heads in GPT-2 small carries out the &ldquo;indirect object identification&rdquo; task. Sparse autoencoders (SAEs) proposed a move from neuron space to &ldquo;feature space.&rdquo; Anthropic&rsquo;s 2024 &ldquo;Scaling Monosemanticity&rdquo; scaled this up to millions of features in Claude Sonnet.</p>
+
+      <p><em>2025: admissions and scaling.</em> With Gemma Scope 2, DeepMind extended the analysis to every size of the Gemma 3 series (SAEs and transcoders). Anthropic applied its attribution-graph technique to a production model, Claude 3.5 Haiku. But in the same period serious criticism came from inside the field. SAE reconstructions cause a substantial loss in the model&rsquo;s downstream performance. And a 2025 survey of the field&rsquo;s open problems (Sharkey and colleagues) gives another problem the name &ldquo;streetlight interpretability&rdquo;: the tasks that get studied are chosen because they are easy to study mechanistically. Like the man looking for his keys under the streetlight, we study only where the light falls, not what matters.</p>
+
+      <p>The same survey puts the matter more bluntly. Neural networks do not naturally decompose into their architectural components, that is, into individual neurons, attention heads or layers.</p>
+
+      <p>So neither the single neuron, nor the head, nor the layer is the right unit. What should the next unit be?</p>
+
+      <h2>The structural difference between mech interp and neuroscience</h2>
+      <p>Here something has been missed in mech interp&rsquo;s own history. The field moved in one step from the &ldquo;node&rdquo; to the &ldquo;circuit,&rdquo; but it did not do what neuroscience took twenty years to reach with the connectome. It did not take global graph topology seriously as an explanatory layer.</p>
+
+      <p>When neuroscience studies a brain, it asks questions like these. What is the modular structure of this network? Where are the hub nodes, and what do they coordinate? What is its small-world index? Is there rich-club organization? Are there whole functional subnetworks, such as the default mode network? Along which paths does integration between modules pass?</p>
+
+      <p>Mech interp does not ask the counterparts of these questions for transformers in any systematic way. What is the topology of the graph of connections between attention heads? Which heads are hubs? Are the model&rsquo;s layers modular? Which clusters of features form a rich club? There is some work in this direction, but the field has not yet taken over network science&rsquo;s mature toolkit as a mainstream framework.</p>
+
+      <p>There may be two reasons for this.</p>
+
+      <p><em>Cultural.</em> Mech interp came largely out of the deep learning community, not out of neuroscience. In an engineering culture, the question &ldquo;which mechanism produces this behaviour?&rdquo; is more attractive than &ldquo;what is this system&rsquo;s topological profile?&rdquo; The first is debugging, the second is description.</p>
+
+      <p><em>Structural.</em> Transformers are far more regular systems than the human brain. Each token can attend to every token before it, and each layer takes the output of the one before. Unlike the human brain, they have no wiring budget to respect. This can give mech interp researchers the impression that &ldquo;the graph topology is already known, so it isn&rsquo;t interesting.&rdquo; That impression is misleading. The effective, functional network can be very different from the potential one. Which connections are actually used, and which subgraph a given context activates, have not yet been mapped well.</p>
+
+      <h2>Kılıç&rsquo;s claim, made operational for mech interp</h2>
+      <p>If we take Kılıç&rsquo;s thesis seriously, several concrete research questions open up for mech interp.</p>
+
+      <p><em>First, the topology of the attention graph.</em> A transformer&rsquo;s attention matrix is a network. What is that network&rsquo;s small-world index, how does it change with model capacity, and at what stage of training does the small-world property appear?</p>
+
+      <p><em>Second, hubs and the rich club.</em> Some attention heads are clearly more &ldquo;central&rdquo; than others. Does this centrality play a role like that of hub nodes in the brain? Is there rich-club organization? How does the model&rsquo;s performance collapse when these hubs are removed (in the way hub lesions affect the brain)?</p>
+
+      <p><em>Third, modularity.</em> Do the model&rsquo;s layers or clusters of features form meaningful modules? Does modularity line up with behavioural specialization?</p>
+
+      <p><em>Fourth, functional and structural connectivity.</em> What is the difference between a transformer&rsquo;s potential connectivity (its weights) and the connectivity that is actually active under different inputs (effective connectivity)? This corresponds exactly to the distinction between functional and structural connectivity in neuroscience.</p>
+
+      <p><em>Fifth, the disease analogy.</em> In the brain there are disorders understood as connectopathies (schizophrenia, depression). Do the &ldquo;pathologies&rdquo; of models, such as jailbreaks, hallucination and sycophancy, carry a topological signature in the same way? Do they come from over- or under-connection of particular hubs?</p>
+
+      <p>Very few studies answer these questions systematically. And they do not come from Kılıç&rsquo;s philosophical claim. They come precisely from the technical programme of network neuroscience.</p>
+
+      <h2>Against an easy misreading</h2>
+      <p>The easy way out of this analysis would be to say: &ldquo;Mech interp is a naive field, neuroscience is mature, and what mech interp needs to do is copy neuroscience.&rdquo; That shortcut is wrong. There are two important caveats.</p>
+
+      <p><em>Engineering and understanding are not the same thing.</em> One important motivation of neuroscience is clinical. We want to treat a depression, and for that we do not need to understand the full mechanism; sometimes a system-level intervention (TMS, DBS) is enough. Mech interp&rsquo;s motivation is different: AI safety, interpretability and control. These may demand a more detailed understanding, and a topological description may fall short.</p>
+
+      <p><em>The problem of scale and access runs the other way.</em> When neuroscience moved to a network perspective, it faced technological limits, such as the low temporal resolution of fMRI and no access to the activity of individual neurons. Mech interp&rsquo;s problem is the reverse. There is too much resolution (every activation is accessible) but no meaningful layer of abstraction. Perhaps that is why the field started bottom-up: because it could. Neuroscience started top-down because it had no other way.</p>
+
+      <p>So Kılıç&rsquo;s thesis and mech interp&rsquo;s current programme are not in outright opposition. They stand in a possible relation of complementarity. Mech interp can keep doing circuit-level analysis, but unless it also adds the topological layer as an explanatory plane, it will keep systematically missing something important.</p>
+
+      <h2>Why does this matter?</h2>
+      <p>Frontier models are at the scale of trillions of parameters. The hope of understanding them by studying each of their parts one by one is fading, in practice and in theory. The &ldquo;streetlight interpretability&rdquo; admission is not an empty one.</p>
+
+      <p>If the coming decade of mech interp is really going to be productive, it will probably have to move in both directions at once.</p>
+
+      <p><em>Bottom-up,</em> circuit- and feature-level analysis will continue, because there is no other way to understand local mechanisms.</p>
+
+      <p><em>Top-down,</em> network science&rsquo;s toolkit (modularity, hub analysis, topological phase transitions, effective connectivity) will be taken over, because without a profile of a system with trillions of parameters one cannot even decide which mechanism to look at.</p>
+
+      <p>Kılıç&rsquo;s intuition is clean. Moving from an inventory of parts to a pattern of relations is the first step in understanding complex systems.</p>
+
+      <p>And perhaps the field will grow fastest exactly where people who bring these two views together work: researchers who map the hub profile of attention heads, look for rich clubs in models, and study the modular topology of SAE features.</p>
+
+      <p>It is no coincidence that the judgement a brain surgeon reached over thirty years and the judgement an AI field reached in three are converging on the same point. In the end both systems raise the same question: what is this complex thing? And somewhere in the answer, without doubt, lies the topology of its connections.</p>
+    </div>
+
+    <div class="article-body article-body--long" data-lang="tr" lang="tr">
+      <h2>Bir rahatsızlıkla başlamak</h2>
+      <p>Mechanistic interpretability (alan içinde kısaca &ldquo;mech interp&rdquo;) üzerine okurken tuhaf bir tekrar hissediyorum. Her yeni makale bir önceki analiz biriminin yetersizliğini ilan ediyor, yerine biraz daha büyük bir birim koyuyor, ve bir sonraki makalede o birim de yetersiz çıkıyor.</p>
+
+      <p>Önce tek nöron. Sonra attention head. Sonra devre (circuit). Sonra sparse autoencoder feature&rsquo;ları. Sonra çapraz-katman transcoder&rsquo;lar. Her adımda daha fazla &ldquo;bütün&rdquo;e yaklaşıyoruz ama hep parçadan konuşuyoruz.</p>
+
+      <p>Bu yazı, bu rahatsızlığı üç farklı açıdan ele almak için bir deneme: yapay zekanın içini açmaya çalışan mech interp alanı, beynin içine bakan network neuroscience, ve ikisinin arasında duran bir felsefi tez. &ldquo;Bağlantısallık&rdquo; gerçekten ne söylüyor, ne söylemiyor, ve kesişimlerinden çıkabilecek şey ne?</p>
+
+      <h2>Nörobilim yirmi yıl önce geçişi yaptı</h2>
+      <p>1990&rsquo;larda ve 2000&rsquo;lerin başında nörobilim, büyük ölçüde &ldquo;lokalizasyoncu&rdquo; bir disiplindi: fMRI ile hangi bölgenin hangi göreve karşılık geldiğini bulmak işin çekirdeğiydi. Broca alanı dil üretiyor, fusiform face area yüz tanıyor, hipokampüs hafıza kodluyor. Bu yaklaşımın bir &ldquo;çalıştığı&rdquo; doğru, pek çok klinik uygulamasının temelinde var.</p>
+
+      <p>Ama bir eşikte tıkandı. Çünkü otizm, şizofreni, depresyon gibi durumların tek bir &ldquo;bozuk bölgesi&rdquo; yoktu. Hasta beyinler sağlıklı olanlardan bölge envanterinde değil, bölgeler arası iletişim örüntüsünde ayrılıyordu.</p>
+
+      <p>2005&rsquo;te Olaf Sporns ve arkadaşları &ldquo;the human connectome&rdquo; terimini ortaya attı ve alan hızla döndü. Artık birim &ldquo;bölge&rdquo; değil, &ldquo;ağ&rdquo;dı. 2009&rsquo;da Human Connectome Project başladı. Graph theory nörobilimin ana akım matematiği haline geldi: modülerlik, small-worldness, rich-club, hub node, path length artık rutin kavramlar.</p>
+
+      <p>Sonuç şaşırtıcıydı. İnsan beyni küçük-dünya (small-world) topolojisine sahiptir: yüksek kümeleme ve kısa yol uzunluğu. Yüksek bağlantılı birkaç hub bölge (büyük kısmı association cortex&rsquo;te) tüm sistemin iletişimini ayakta tutar. Modüller işlevsel olarak ayrışmıştır ama hub&rsquo;lar üzerinden entegre olur. Beyin, vücut ağırlığının yaklaşık yüzde ikisi olduğu halde vücudun enerjisinin yaklaşık yüzde yirmisini tüketir ve bu bütçenin önemli bir kısmı bu iletişimi sürdürmeye gider.</p>
+
+      <p>Ve en önemlisi: psikiyatrik bozuklukların büyük kısmı artık &ldquo;connectopati&rdquo; olarak anlaşılıyor. Şizofreni bir hub bozukluğu gibi görünüyor. Depresyon belirli ağlar arasındaki dengesizlik olarak modelleniyor. Otizmin imzası lokal aşırı bağlantı ve uzun mesafe yetersiz bağlantı.</p>
+
+      <p>Bu geçişin özü basit: açıklayıcı birim parça değildi, parçalar arası ilişki örüntüsüydü. Nöron sayısı ya da bölge anatomisi değil, graph topolojisi.</p>
+
+      <h2>Bir beyin cerrahının radikal okuması</h2>
+      <p>Türker Kılıç, 30.000&rsquo;den fazla beyin ameliyatı yapmış, Harvard&rsquo;da eğitim almış bir beyin cerrahı. 2021&rsquo;de Yeni Bilim: Bağlantısallık, Yeni Kültür: Yaşamdaşlık kitabını yayımladı. Argümanı, network neuroscience&rsquo;ın teknik bulgularını alıp bir felsefi sıçramaya dönüştürüyor.</p>
+
+      <p>Prof. Dr. Kılıç&rsquo;ın tezi iki uçtan okunabilir.</p>
+
+      <p>Bir yandan bilimsel: &ldquo;Yeterince nöron incelersek beyni anlarız&rdquo; varsayımı yanlıştır. Yapıtaşı nöron değil, enformasyon örüntüsüdür. Prof. Dr. Kılıç&rsquo;ın en sevdiğim örneği şu: insanda 20.000 gen var, muzda 36.000. Bizi muzdan zeki yapan şey gen sayısı değil, genler arası bağlantı mimarisi. Aynı mantık nöronlar için de geçerli. &ldquo;-om&rdquo; (genome, proteome) ekinden &ldquo;-omics&rdquo; (genomics, connectomics) ekine geçiş, parça envanterinden ilişki incelemesine geçişin dilsel izidir.</p>
+
+      <p>Öte yandan felsefi: Descartes, Bacon ve Newton biliminin &ldquo;bütün parçaların toplamıdır&rdquo; varsayımı tarihsel olarak aşılmalıdır. Prof. Dr. Kılıç bunu &ldquo;bağlantısal bütünlük&rdquo; adıyla öneriyor: parçalar değil, parçaların birbirleriyle ve üst bütünle olan ilişkileri esastır. Ve bu bir ontoloji değişimidir, sadece bir yöntem değişimi değil.</p>
+
+      <p>Kitabın ikinci yarısı, &ldquo;yaşamdaşlık&rdquo; başlığı altında, bu ontolojiden etik ve politik bir sonuç çıkarmaya çalışır. Bu uzantı kendi başına ayrı bir tartışmayı hak ediyor, o yüzden bu yazıda onu parantezde tutuyorum. Çekirdek iddia yeterince güçlü: yaşamı ve zihni anlamak için birim parça değil ilişki olmalıdır.</p>
+
+      <p>Prof. Dr. Kılıç&rsquo;ın nörobilim için söylediği aslında yeni değil, network neuroscience bunu yirmi yıldır pratik olarak yapıyor. Onun katkısı, bu geçişi teknik bir bulgu olmaktan çıkarıp bir paradigma değişikliği olarak çerçevelemesi. Ve tam burada ilginç bir soru açılıyor.</p>
+
+      <h2>Peki ya yapay zeka tarafı?</h2>
+      <p>Yapay zeka, özellikle büyük dil modelleri, neredeyse tanımı gereği bir ağ. Transformer mimarisi tamamen bağlantılardan oluşuyor: attention matrisleri token&rsquo;lar arasındaki ilişkiyi hesaplıyor, MLP&rsquo;ler onları dönüştürüyor, residual stream her şeyin üzerinden akıyor. Yani mech interp&rsquo;in inceleme nesnesi zaten bir network.</p>
+
+      <p>O halde mech interp&rsquo;in nörobilim benzeri bir ağ perspektifi ile çalışması beklenirdi. Gerçek çok daha karışık.</p>
+
+      <p><em>2021&ndash;2023: erken dönem, nöron merkezli.</em> Alanın başlangıcı bir nevi 19. yüzyıl nörobilimi gibiydi. OpenAI&rsquo;ın 2021&rsquo;deki &ldquo;Multimodal Neurons&rdquo; çalışması tek nöronların yorumlanabilir kavramları kodladığını iddia etti. Anthropic&rsquo;in 2022&rsquo;deki &ldquo;Toy Models of Superposition&rdquo; makalesi bu varsayımı kırdı: modeller nöron sayısından çok daha fazla feature&rsquo;ı, onları üst üste bindirerek (superposition) kodluyorlardı. Yani bir nöron &ldquo;bir şey&rdquo;i temsil etmiyor, birçok şeyin lineer bileşimini taşıyor.</p>
+
+      <p><em>2022&ndash;2024: devrelere (circuits) geçiş.</em> Wang ve arkadaşlarının 2022&rsquo;de yayımladığı &ldquo;Interpretability in the Wild&rdquo; makalesi GPT-2 small&rsquo;da 26 attention head&rsquo;den oluşan bir devrenin &ldquo;indirect object identification&rdquo; görevini nasıl yaptığını haritaladı. Sparse autoencoder&rsquo;lar (SAE) nöron uzayından &ldquo;feature uzayına&rdquo; geçişi önerdi. Anthropic&rsquo;in 2024 &ldquo;Scaling Monosemanticity&rdquo; çalışması bunu Claude Sonnet ölçeğindeki milyonlarca feature&rsquo;a ölçekledi.</p>
+
+      <p><em>2025: itiraflar ve ölçekleme.</em> DeepMind, Gemma Scope 2 ile analizi Gemma 3 serisinin tüm boyutlarına genişletti (SAE&rsquo;ler ve transcoder&rsquo;lar). Anthropic attribution graph tekniğini production model Claude 3.5 Haiku&rsquo;ya uyguladı. Ama aynı dönemde alan içinden ciddi eleştiriler geldi. SAE rekonstrüksiyonları modelin downstream performansında kayda değer kayba yol açıyor. Alanın açık problemlerini derleyen 2025 tarihli bir çalışma (Sharkey ve arkadaşları) ise bir başka sorunu &ldquo;streetlight interpretability&rdquo; diye adlandırıyor: incelenen görevler, mekanistik olarak çalışılması kolay oldukları için seçiliyor. Yani sokak lambasının altında anahtar arayan adam gibi, sadece ışığın düştüğü yeri inceliyoruz, önemli olanı değil.</p>
+
+      <p>Aynı çalışma meseleyi daha çıplak ifade ediyor: nöral ağlar doğal olarak mimari bileşenlerine, yani tek tek nöronlara, attention head&rsquo;lere veya katmanlara ayrışmıyor.</p>
+
+      <p>Yani ne tek nöron ne head ne de katman doğru birim. Bir sonraki birim ne olmalı?</p>
+
+      <h2>Mech interp ile nörobilim arasındaki yapısal fark</h2>
+      <p>Burada mech interp&rsquo;in kendi tarihçesinden gözden kaçan bir şey var. Alan bir adımda &ldquo;node&rdquo;dan &ldquo;circuit&rdquo;e geçti, ama nörobilimin connectome&rsquo;a yirmi yılda vardığı şeyi yapmadı: küresel graph topolojisini bir açıklayıcı katman olarak ciddiye almak.</p>
+
+      <p>Nörobilim bir beyni incelerken şu soruları soruyor. Bu ağın modüler yapısı nasıl? Hub node&rsquo;lar nerede, neyi koordine ediyor? Small-world indeksi ne? Rich-club organizasyonu var mı? Default mode network gibi bütüncül işlevsel alt ağlar var mı? Modüller arası entegrasyon hangi path&rsquo;lerden geçiyor?</p>
+
+      <p>Mech interp bu soruların karşılığını transformer&rsquo;lar için sistematik olarak sormuyor. Attention head&rsquo;ler arasındaki bağlantı graph&rsquo;ının topolojisi nedir? Hangi head&rsquo;ler hub? Modelin katmanları modüler mi? Hangi feature kümeleri rich-club oluşturuyor? Bu yönde bazı çalışmalar var ama alan, network science&rsquo;ın olgun araç setini ana akım bir çerçeve olarak henüz devralmış değil.</p>
+
+      <p>Bunun iki sebebi olabilir.</p>
+
+      <p><em>Kültürel.</em> Mech interp büyük ölçüde deep learning topluluğundan çıktı, nörobilimden değil. Mühendislik kültüründe &ldquo;şu davranışı şu mekanizma üretiyor&rdquo; sorusu, &ldquo;bu sistemin topolojik profili nedir&rdquo; sorusundan daha çekici. İlki bir debug, ikincisi bir betimleme.</p>
+
+      <p><em>Yapısal.</em> Transformer&rsquo;lar insan beyninden çok daha düzenli sistemler. Her token kendinden önceki her token&rsquo;a attend edebiliyor, her katman öncekinin çıktısını alıyor. İnsan beyninin aksine, kablolama bütçesi (wiring budget) diye bir kısıtları yok. Bu, mech interp araştırmacılarına &ldquo;graph topolojisi zaten biliniyor, ilginç değil&rdquo; izlenimi verebiliyor. Bu yanıltıcı: etkin/fonksiyonel ağ, potansiyel ağdan çok farklı olabilir. Hangi bağlantı gerçekten kullanılıyor, bağlam hangi alt graph&rsquo;ı aktif ediyor, bunlar henüz iyi haritalanmış değil.</p>
+
+      <h2>Prof. Dr. Kılıç&rsquo;ın iddiasının mech interp için operasyonel çevirisi</h2>
+      <p>Prof. Dr. Kılıç&rsquo;ın tezini ciddiye aldığımızda, mech interp için birkaç somut araştırma sorusu açılıyor.</p>
+
+      <p><em>Birincisi, attention graph&rsquo;ın topolojisi.</em> Bir transformer modelinin attention matrisi bir ağdır. O ağın small-world indeksi nedir, model kapasitesiyle nasıl değişir, eğitimin hangi aşamasında küçük dünya özelliği ortaya çıkar?</p>
+
+      <p><em>İkincisi, hub ve rich-club.</em> Bazı attention head&rsquo;ler açıkça diğerlerinden daha &ldquo;merkezi.&rdquo; Bu merkezilik, beyindeki hub node&rsquo;lara benzer bir rol oynuyor mu? Rich-club organizasyonu var mı? Bu hub&rsquo;lar kaldırıldığında model performansı nasıl çöküyor (beyinde hub lezyonlarının etkisine benzer şekilde)?</p>
+
+      <p><em>Üçüncüsü, modülerlik.</em> Modelin katmanları ya da feature kümeleri anlamlı modüller oluşturuyor mu? Modülerlik davranışsal uzmanlaşmayla örtüşüyor mu?</p>
+
+      <p><em>Dördüncüsü, fonksiyonel ve yapısal bağlantılılık.</em> Transformer&rsquo;ın potansiyel connectivity&rsquo;si (weights) ile farklı girdiler altında gerçekten aktive olan connectivity (effective connectivity) arasındaki fark nedir? Bu, nörobilimde functional vs. structural connectivity ayrımına tam olarak karşılık gelir.</p>
+
+      <p><em>Beşincisi, hastalık benzetmesi.</em> Beyinde connectopati olarak anlaşılan bozukluklar (şizofreni, depresyon) var. Modellerde jailbreak, hallucination, sycophancy gibi &ldquo;patolojiler&rdquo; benzer şekilde topolojik imza taşıyor mu? Bunlar belirli hub&rsquo;ların aşırı/eksik bağlantısıyla mı ortaya çıkıyor?</p>
+
+      <p>Bu sorulara sistematik cevap veren çalışma çok az. Bunlar Prof. Dr. Kılıç&rsquo;ın felsefi iddiasından değil, tam da network neuroscience&rsquo;ın teknik programından çıkan sorular.</p>
+
+      <h2>Kolay yanlış okumaya karşı</h2>
+      <p>Bu analizin kolay kaçış noktası şu olur: &ldquo;Mech interp alan olarak naif, nörobilim olgun, yapmaları gereken şey nörobilimi kopyalamak.&rdquo; Bu kestirme hatalı. İki önemli çekince var.</p>
+
+      <p><em>Mühendislik ile anlama aynı şey değil.</em> Nörobilimin önemli bir motivasyonu klinik. Bir depresyonu iyileştirmek istiyoruz, bunun için tam mekanizmayı anlamamız gerekmiyor, bazen sistem seviyesi bir müdahale (TMS, DBS) yeterli. Mech interp&rsquo;in motivasyonu farklı: AI güvenliği, yorumlanabilirlik ve kontrol. Bunlar daha ayrıntılı bir anlayış talep ediyor olabilir, topolojik betimleme yetersiz kalabilir.</p>
+
+      <p><em>Ölçek ve erişim problemi ters yönde.</em> Nörobilim ağ perspektifine geçerken teknolojik zorluklarla karşılaşıyordu: fMRI&rsquo;ın düşük zamansal çözünürlüğü, bireysel nöron aktivitesine erişememe. Mech interp&rsquo;in problemi tersine: fazla çözünürlük var (her aktivasyon erişilebilir) ama anlamlı abstraksiyon katmanı yok. Belki de bu yüzden alan bottom-up&rsquo;tan başladı, çünkü yapabiliyordu. Nörobilim top-down başladı çünkü başka yolu yoktu.</p>
+
+      <p>Yani Prof. Dr. Kılıç&rsquo;ın tezi ile mech interp&rsquo;in mevcut programı tam bir muhalefet değil, olası bir tamamlayıcılık ilişkisi içinde. Mech interp circuit düzeyi analiz yapmaya devam edebilir, ama topolojik katmanı da bir açıklayıcı düzlem olarak eklemezse sistemsel olarak önemli bir şeyi kaçırmaya devam eder.</p>
+
+      <h2>Niye bu önemli?</h2>
+      <p>Frontier modeller trilyon parametre ölçeğinde. Bu modellerin her bir parçasını tek tek inceleyerek anlama umudu pratik olarak da teorik olarak da zayıflıyor. &ldquo;Streetlight interpretability&rdquo; itirafı boş değil.</p>
+
+      <p>Eğer mech interp&rsquo;in önündeki on yıl gerçekten verimli olacaksa, muhtemelen bu iki yönde birden ilerlemek zorunda.</p>
+
+      <p><em>Aşağıdan yukarı,</em> circuits ve feature-level analiz devam edecek, çünkü lokal mekanizmaları anlamanın başka yolu yok.</p>
+
+      <p><em>Yukarıdan aşağı,</em> network science&rsquo;ın araç seti (modularity, hub analysis, topological phase transitions, effective connectivity) devralınacak, çünkü trilyon parametreli bir sistemin profilini çıkarmadan hangi mekanizmaya bakılacağına bile karar verilemez.</p>
+
+      <p>Prof. Dr. Kılıç&rsquo;ın sezgisi temiz: parça envanterinden ilişki örüntüsüne geçiş, karmaşık sistemleri anlamanın birincil adımıdır.</p>
+
+      <p>Ve belki de alanın en hızlı büyüyeceği yer, tam da bu iki bakışı birleştirenlerin çalıştığı yerdir: attention head&rsquo;lerin hub profilini çıkaran, modellerde rich-club arayan, SAE feature&rsquo;larının modüler topolojisini inceleyen araştırmacılar.</p>
+
+      <p>Bir beyin cerrahının otuz yılda vardığı yargı ile bir AI alanının üç yılda vardığı yargının aynı noktaya yaklaşması tesadüf değil. İki sistem de sonuçta aynı soruyu soruyor: bu karmaşık şey ne? Ve cevabın bir yerinde, muhakkak, bağlantıların topolojisi var.</p>
+    </div>
+
+    <section class="article-sources" data-lang="en" lang="en">
+      <p>This essay was prompted by the brain surgeon Türker Kılıç&rsquo;s thesis of connectivity, but it is not a summary of his book. It is an attempt to make his framework operational for mechanistic interpretability.</p>
+      <p>For anyone who wants to watch a rich talk by Kılıç on connectivity (in Turkish): Bağlantısallık Çağı: Yapay Zeka, İnsan Beyni ve Organizasyonların Geleceği (The Age of Connectivity: Artificial Intelligence, the Human Brain and the Future of Organizations).</p>
+    </section>
+    <section class="article-sources" data-lang="tr" lang="tr">
+      <p>Bu yazı, beyin cerrahı Türker Kılıç&rsquo;ın bağlantısallık tezinden tetiklendi ama onun kitabının bir özeti değil; onun çerçevesini mechanistic interpretability için operasyonel kılmaya çalışan bir deneme.</p>
+      <p>Prof. Dr. Kılıç&rsquo;ın bağlantısallık üzerine doyurucu bir konuşmasını izlemek isteyenler için: Bağlantısallık Çağı: Yapay Zeka, İnsan Beyni ve Organizasyonların Geleceği</p>
+    </section>
+  </article>
+
+  <footer class="foot">
+    <span><a href="/">Toygar Tanyel</a></span>
+    <span><a href="/essays/"><span data-lang="en">all essays</span><span data-lang="tr">tüm denemeler</span></a></span>
+  </footer>
+</main>
+
+<script src="/assets/site.js?v=22" defer></script>
+
+</body>
+</html>
