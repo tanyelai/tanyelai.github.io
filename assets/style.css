@@ -3,11 +3,11 @@
 
    One calm column. The front page says who this is and what is new,
    and stops; the rest is one click away for whoever wants it: the
-   research map, the full list of publications, the path, the notes.
+   research staircase, the full list of publications, the path, the notes.
 
    A serif for names and headings over a quiet sans. Orange is the
    mark for whatever carries the decision: the current work in the
-   map, the ongoing stops on the path, the paper under the cursor. It
+   staircase, the ongoing stops on the path, the paper under the cursor. It
    is never a link colour: links are ink, underlined, and turn orange
    only on hover.
 
@@ -31,7 +31,7 @@
   --accent-ink: #b45d0c;  /* the mark as text: 4.6:1 on paper */
   --band:       rgba(240, 146, 40, 0.14);
 
-  /* The three regions of the research map. */
+  /* The research areas: the colours of the staircase dots. */
   --now:        #e0812a;  --now-fill: rgba(240, 146, 40, 0.07);
   --exp:        #5d7fb3;  --exp-fill: rgba(93, 127, 179, 0.065);
   --app:        #4f8f78;  --app-fill: rgba(79, 143, 120, 0.065);
@@ -414,179 +414,141 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .dated-more:hover, .dated-more:focus-visible { color: var(--accent-ink); }
 
-/* ---------- research map ----------
-   Topics are outlined pills, papers are dots, dashed lines say which
-   paper belongs to which topic. Three regions: the current work, the
-   explanation work done in medicine, and the applied work. Hovering a
-   paper lights its lines and topics and previews it; clicking opens
-   it in the full list. */
+/* ---------- research staircase ----------
+   A row for each paper, newest year first, and a column for each question;
+   a dot says the paper works on that question and is coloured by its area.
+   site.js writes the year cells and the dots from each row's data-year and
+   data-q, and draws the pale band through where the work sits. Below 900px
+   of room the columns narrow and their names lean. */
 
-.landscape { margin: 40px auto 0; }
+.stair { container: stair / inline-size; margin-top: 44px; margin-bottom: 0; }
 
-.ls-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
-
-/* The map scales to fit the screen's height as well as its width, so it is
-   seen in one look; below 1000px wide it scrolls sideways instead. */
-.ls-canvas {
+.st {
+  --st-y: 56px;
+  --st-c: 100px;
   position: relative;
-  min-width: 1000px;
-  max-width: max(1000px, calc((100svh - 150px) * 1000 / 600));
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
-  aspect-ratio: 1000 / 600;
 }
 
-/* The map gets more room than other wide figures. */
-.landscape.wide { max-width: calc(1180px + 48px); }
+.st-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.st-thread path { fill: none; stroke: var(--band); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
 
-.ls-canvas svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.st-head, .st-row {
+  display: grid;
+  grid-template-columns: var(--st-y) repeat(6, var(--st-c)) minmax(0, 1fr);
 }
 
-.ls-region { stroke-width: 1.1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; stroke-opacity: 0.6; fill-opacity: 0.06; }
-.ls-region--lang { fill: var(--now); stroke: var(--now); }
-.ls-region--med  { fill: var(--exp); stroke: var(--exp); }
-.ls-region--other { fill: var(--ink-4); stroke: var(--ink-4); }
+.st-head { align-items: end; padding-bottom: 10px; }
 
-.ls-edge {
-  fill: none;
-  stroke: var(--ink-4);
-  stroke-width: 1;
-  stroke-dasharray: 2 4;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.75;
-  transition: stroke 0.15s ease, opacity 0.15s ease;
-}
-
-.ls-edge--dir { stroke: var(--now); opacity: 0.6; }
-
-.ls-canvas.is-focused .ls-edge { opacity: 0.18; }
-.ls-canvas.is-focused .ls-edge.is-lit { stroke: var(--accent); stroke-dasharray: none; opacity: 1; }
-
-.ls-area {
-  position: absolute;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.ls-area--lang { color: var(--accent-ink); }
-.ls-area--med  { color: var(--exp); }
-.ls-area--other { color: var(--ink-3); }
-
-.ls-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  text-decoration: none;
-  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.ls-topic {
-  padding: 3px 11px;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.ls-topic--lang { border-color: color-mix(in srgb, var(--now) 60%, var(--hairline)); }
-.ls-topic--med  { border-color: color-mix(in srgb, var(--exp) 55%, var(--hairline)); }
-.ls-topic--other { border-color: var(--hairline); }
-
-/* A shared topic, where areas meet: drawn a little stronger. */
-.ls-topic--hub {
-  border-color: var(--ink-3);
-  font-weight: 600;
-  box-shadow: 0 0 0 4px var(--paper);
-}
-
-.ls-topic--dir {
-  border-style: dashed;
-  border-color: var(--now);
-  color: var(--accent-ink);
-}
-
-.ls-paper {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transform: translate(-6px, -50%);
-  font-size: 12px;
+.st-q {
+  appearance: none;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: 500 12.5px/1.2 var(--sans);
   color: var(--ink-2);
+  white-space: nowrap;
+  text-align: center;
   cursor: pointer;
 }
+.st-q:hover, .st-q.is-on, .st-q:focus-visible { color: var(--accent-ink); outline: none; }
 
-.ls-paper.ls-left { flex-direction: row-reverse; transform: translate(calc(-100% + 6px), -50%); }
+.st-rows { list-style: none; margin: 0; padding: 0; }
+.st-row { position: relative; min-height: 28px; }
+.st-row--first { border-top: 1px dotted var(--hairline); }
 
-.ls-dot {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--paper);
-  box-shadow: 0 0 0 1px currentColor;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-
-.ls-paper--lang .ls-dot { background: var(--now); color: var(--now); }
-.ls-paper--med  .ls-dot { background: var(--exp); color: var(--exp); }
-.ls-paper--other .ls-dot { background: var(--ink-3); color: var(--ink-3); }
-
-.ls-paper:hover, .ls-paper:focus-visible { color: var(--ink); outline: none; }
-.ls-paper:hover .ls-dot, .ls-paper:focus-visible .ls-dot,
-.ls-paper.is-lit .ls-dot { background: var(--accent); color: var(--accent); transform: scale(1.25); }
-
-.ls-canvas.is-focused .ls-node { opacity: 0.35; }
-.ls-canvas.is-focused .ls-node.is-lit { opacity: 1; }
-.ls-canvas.is-focused .ls-topic.is-lit { border-color: var(--accent); }
-
-.ls-card {
-  position: absolute;
-  z-index: 3;
-  width: 300px;
-  padding: 12px 14px;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.ls-card.is-shown { opacity: 1; transform: none; }
-
-.ls-card-title {
-  margin: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.ls-card-meta {
-  margin: 5px 0 0;
-  font-size: 12.5px;
+.st-year {
+  align-self: start;
+  padding-top: 6px;
+  font-size: 12px;
+  line-height: 1.3;
   color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
-.ls-hint {
-  margin: 14px 0 0;
+.st-c { position: relative; display: grid; place-items: center; }
+.st-c::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--rule); }
+.st-c.is-col::before { border-left-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.st-c i {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+}
+.st-row--lang .st-c i  { color: var(--now); }
+.st-row--med .st-c i   { color: var(--exp); }
+.st-row--other .st-c i { color: var(--ink-3); }
+.st-row--wip .st-c i   { background: var(--paper); }
+
+.st-label {
+  align-self: center;
+  padding: 4px 0 4px 18px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.st-label::after { content: ""; position: absolute; inset: 0; }
+.st-row--wip .st-label { font-style: italic; color: var(--ink-2); }
+
+.st-row:hover .st-label, a.st-label:focus-visible { color: var(--accent-ink); outline: none; }
+.st-row:hover .st-c i, .st-row:focus-within .st-c i { transform: scale(1.2); }
+.st-c i, .st-label { transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease; }
+.st.is-lit .st-row.is-dim .st-c i,
+.st.is-lit .st-row.is-dim .st-label { opacity: 0.28; }
+
+.st-hint {
+  margin: 18px 0 0;
   font-size: 13px;
   color: var(--ink-3);
 }
+.st-key { white-space: nowrap; }
+.st-key::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 0 1px;
+  border-radius: 50%;
+  vertical-align: 0;
+}
+.st-key--lang::before  { background: var(--now); }
+.st-key--med::before   { background: var(--exp); }
+.st-key--other::before { background: var(--ink-3); }
+.st-hint--narrow { display: none; }
 
-.ls-hint--narrow { display: none; }
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container stair (max-width: 899px) {
+  .st { --st-y: clamp(30px, 6cqi, 48px); --st-c: clamp(22px, 6cqi, 44px); width: auto; margin: 0; }
+  .st-head { height: 104px; padding-bottom: 8px; }
+  .st-q { position: relative; height: 100%; padding: 0; }
+  .st-q span {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform-origin: 0 100%;
+    transform: rotate(-58deg);
+    font-size: 11.5px;
+  }
+  .st-row { min-height: 30px; }
+  .st-year { font-size: 11px; }
+  .st-c i { width: 9px; height: 9px; }
+  .st-label { padding-left: 12px; font-size: 13px; }
+  .st-thread path { stroke-width: 12; }
+}
 
 /* ---------- research groups ---------- */
 
@@ -646,6 +608,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .lines li:first-child { border-top: 0; }
 .lines a { text-decoration: none; color: var(--ink); }
 .lines a:hover { color: var(--accent-ink); }
+.lines .wip { color: var(--ink-2); font-style: italic; }
 
 .lines .meta {
   display: block;
@@ -1145,10 +1108,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .dated li { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
   .dated-more { padding-left: 0; }
 
-  .ls-hint--wide { display: none; }
-  .ls-hint--narrow { display: block; margin: 0 0 12px; }
-  .landscape { display: flex; flex-direction: column; }
-  .landscape figcaption { order: -1; padding: 0; }
+  .st-hint--wide { display: none; }
+  .st-hint--narrow { display: inline; }
+  .stair { display: flex; flex-direction: column; }
+  .stair figcaption { order: -1; padding: 0; }
+  .st-hint { margin: 0 0 14px; }
 
   .two-col { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 
@@ -1184,23 +1148,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* The notes pages use the reading column under their older name. */
 .page, .page--narrow { max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 0 24px; }
 
-.ls-paper.ls-above { flex-direction: column-reverse; gap: 4px; transform: translate(-50%, calc(-100% + 6px)); }
-.ls-paper.ls-below { flex-direction: column; gap: 4px; transform: translate(-50%, -6px); }
 .nw { white-space: nowrap; }
-
-
-/* Region names and overlap names are placed by site.js once the outlines
-   exist; until then, and without script, they stay out of the way. */
-.ls-area { transform: translate(-50%, -50%); visibility: hidden; }
-.ls-area.is-placed { visibility: visible; }
-.ls-area--start { transform: translate(0, -50%); }
-
-/* A paper's label sits on its area's own tint, so a line passing under it
-   is hidden rather than struck through the text. */
-.ls-label { padding: 0 3px; border-radius: 3px; }
-.ls-paper--lang .ls-label { background: color-mix(in srgb, var(--now) 6%, var(--paper)); }
-.ls-paper--med  .ls-label { background: color-mix(in srgb, var(--exp) 6%, var(--paper)); }
-.ls-paper--other .ls-label { background: color-mix(in srgb, var(--ink-4) 6%, var(--paper)); }
 
 .lines-label { margin: 18px 0 6px; font-size: 13px; color: var(--ink-3); }
 

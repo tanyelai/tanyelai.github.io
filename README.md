@@ -5,7 +5,7 @@ step: edit the file, push, done.
 
 ```
 index.html            the front page: who, the bio, the latest news
-research.html         the research map, then the papers grouped by area
+research.html         the research staircase, then the papers grouped by area
 publications.html     every paper, newest first, filterable; links the PDF
 path.html             study, research and industry in lanes; news; mentoring and teaching
 cv.pdf                the CV: education, positions, the full record
@@ -13,7 +13,7 @@ publications.pdf      the complete publication list as a document
 essays/               short essays, each in English and Turkish
 notes/                redirects from the old /notes/ addresses to /essays/
 assets/style.css      the whole design system
-assets/site.js        toggles, the map's lines and previews, the publication filters
+assets/site.js        toggles, the staircase's dots and band, the publication filters
 assets/og.png         social card, regenerated from scripts/og.html
 assets/photos/        the prints beside the bio, 640px wide
 scripts/              Scholar refresher, social card source, local preview server
@@ -26,27 +26,37 @@ data/scholar.json     last verified citation figures
 new, in five news lines, and stops. Everything else is one click away in the
 header: Research, Publications, Path, Essays, CV. The bio is never shortened.
 
-**The research map** is the one real figure on the site. One rule groups the
-papers, on the map and in the headings under it: a paper's area is what its
-models work on, *Language* or *Medicine*, with a grey *Other work* for the two
-projects outside both. Topics are the methods and ideas the papers use, read
-from the full texts, and a topic is there only if it groups something: one that
-links the same papers as another goes. Three topics are used in both areas and
-sit where their outlines overlap: *Counterfactuals*, *Evaluation* (whether a
-measure or an explanation shows what it claims) and *Data augmentation*. Every
-paper sits inside its own area and nowhere else.
+**The research staircase** is the one real figure on the site. It has a row
+for each paper, the newest year at the top, and a column for each question the
+work asks: *Applied*, *Explainability*, *Evaluation*, *Interpretability*,
+*AI safety*, *Philosophy*. A dot says the paper works on that question, read
+from its full text, and a paper gets only the dots that are true: none for a
+method it merely used. The columns run from building a model for a task to
+asking what an explanation or a report is. That order is a choice, and it is
+why the dots fall into a diagonal as the work moved; within a year the rows go
+from the one whose dots sit furthest right to the one furthest left, so the
+order inside a year does not break it. AI safety and AI security are separate
+fields: *AI safety* marks *Routing subspaces*, *The open-box fallacy* and the
+self-report paper in progress, and security gets a column of its own when a
+paper's subject is an attack or a defence against one. *Philosophy* is one
+column, since "of mind" and "of ML" would split three papers in two. A dot's
+colour is the paper's area, what its models work on: *Language*, *Medicine*,
+or grey for the other work. The pale band runs through the middle of each
+row's dots, averaged over its neighbours, and follows where the work sits.
+Pointing at a question lights its papers, and a click or tap keeps it lit.
+Each row links to the paper's entry in Publications. A paper in progress has
+an open dot, an italic title and *Now* for its year, and links nowhere until it
+is out.
 
-The outlines are drawn by `site.js` from the rendered boxes: each area is a soft
-field around its own topics, its own papers and the topics it shares, pushed
-back by everything that is not its own, so no other area's paper falls inside
-it, nothing of another area reshapes it, and two areas overlap only around a
-topic they share. Each line bows the way its paper's `data-bends` says, chosen
-so that no line passes under a topic it does not join. The map scales to the
-height of the screen, so it is seen in one look. Hovering a paper lights its
-lines and topics and previews it; hovering a topic lights its papers; clicking a
-paper opens it in the full list. The dashed *Causal abstraction* pill names the
-current direction as a field and says nothing about the work. Below the map,
-each area has a heading, one sentence, its papers, and its longer notes folded.
+The short titles are the paper's own when its title begins with a short phrase
+that stands alone (*Whose effect is it?*, *Routing subspaces*, *Decoded but
+unused*, *The open-box fallacy*). Otherwise they name the subject in plain
+words taken from the title, in sentence case, with no acronym a reader outside
+the field would not know, and two papers on one subject are told apart
+(*Breast positioning assessment*, *Landmarks for breast positioning*). With
+less than 900px of room the columns narrow, their names lean, and the titles
+wrap. Below the figure each area has a heading, one sentence, its papers, and
+its longer notes folded.
 
 **Publications is the full list**, all papers newest first, filterable by
 type, with the PDF a button away. The Scholar figures live here.
@@ -128,18 +138,13 @@ If the item is one of the five newest, add it at the top of the news on
    `<span class="role">` that says so ("I conceived and led this work").
 2. `research.html`, the list under its area's heading: one `<li>` linking to
    `/publications#p-NAME`.
-3. `research.html`, the map: one `<a class="ls-node ls-paper ls-paper--AREA">`
-   with `href="/publications#p-NAME"`, `data-id`, `data-area` (`lang`, `med` or
-   `other`, the same as the class), `data-topics` (space-separated topic ids),
-   `data-bends` (one bow per topic, `0.1`, `-0.1` or `0`), `data-title`,
-   `data-meta`, and its position as `left` and `top` percentages. Put it beside
-   its topics on its own area's side, well clear of the shared topics (the other
-   area's outline wraps them), with its label running into its own area: add
-   `ls-left` for a label on the left. `site.js` draws its lines and redraws
-   every outline around it; there is nothing else to draw. Then look: the paper
-   must sit inside its own outline only, and no line may pass under a topic it
-   does not join (flip that line's bow if one does). A topic has `data-home`
-   (its area), or, when both areas use it, `data-regions="lang med"`.
+3. `research.html`, the staircase: one
+   `<li class="st-row st-row--AREA" data-year="YEAR" data-q="COLUMNS">` holding
+   `<a class="st-label" href="/publications#p-NAME">Short title</a>`. `AREA` is
+   `lang`, `med` or `other`; `COLUMNS` lists the questions it works on, counted
+   from 0 (*Applied*) to 5 (*Philosophy*). Put it in its year, after the rows
+   whose dots sit further right. `site.js` writes the year, the dots and the
+   band; there is nothing else to draw.
 
 No quartile tags: a quartile depends on the index and the year, and in JCR 2025
 two of the journals here were Q2, so the tag said less than it seemed to.
@@ -172,7 +177,7 @@ whole page.
 
 **Colour or type.** Everything is a custom property at the top of
 `assets/style.css`: `:root` for light, `:root[data-theme="dark"]` for dark,
-including the three map regions. `--accent-ink` is the orange used as text; it
+including the area colours. `--accent-ink` is the orange used as text; it
 is darker than `--accent` so it holds 4.5:1 on paper.
 
 **Bump `?v=` when the CSS or JS changes structurally.** Every page loads
