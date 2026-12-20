@@ -133,7 +133,10 @@ If the item is one of the five newest, add it at the top of the news on
    †, * or ◇ mark), `.pub-authors` (the site owner's name in `<span class="me">`),
    and `.pub-meta` with the venue in `<span class="venue">`, the year, an orange
    `.tag` for *oral*, *main track*, *book chapter* or *abstract*, and the links
-   that exist. When the author order hides that the site owner led a paper, the author
+   that exist, in this order: the paper (doi, arXiv, alphaXiv, OpenReview), then
+   code, then the project page. Project pages live under `aiml-sdu.github.io`.
+   The title links to the version a reader should read: a revised alphaXiv
+   version over the workshop original. When the author order hides that the site owner led a paper, the author
    line stays exactly as published and ends with a `.sep` and a
    `<span class="role">` that says so ("I conceived and led this work").
 2. `research.html`, the list under its area's heading: one `<li>` linking to
