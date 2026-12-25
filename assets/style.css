@@ -990,6 +990,12 @@ a.st-label::after { content: ""; position: absolute; inset: 0; }
 .article-body p:last-child { margin-bottom: 0; }
 .article-body em { color: var(--ink); font-weight: 600; font-style: normal; }
 
+/* A line quoted before the essay begins. */
+.epigraph { margin: 0 0 2.1em; }
+.epigraph p { margin-bottom: 0.3em; font-style: italic; }
+.epigraph footer { font-size: 14px; line-height: 1.6; color: var(--ink-3); }
+.epigraph cite { font-style: italic; }
+
 /* Long essays are cut into short parts, each under a plain heading. */
 .article-body h2 {
   margin: 2.1em 0 0.55em;
@@ -1023,6 +1029,31 @@ a.st-label::after { content: ""; position: absolute; inset: 0; }
 
 .article-sources ul { list-style: none; margin: 0; padding: 0; }
 .article-sources li { margin: 0 0 6px; }
+
+/* Side notes. They live once, under the essay, and that is where a phone, a
+   printer or a browser without script shows them. From 1280px, where the page
+   has a margin, site.js sets each one beside the sentence that carries its
+   number. */
+.article { position: relative; }
+.note-ref { font-family: var(--sans); font-size: 0.6em; line-height: 0; }
+.note-ref a, .note-num { color: var(--ink-3); text-decoration: none; padding: 0 1px; }
+.note-ref a:hover, .note-num:hover { color: var(--ink); }
+.sidenotes {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.sidenotes ol { list-style: none; margin: 0; padding: 0; }
+.sidenotes li { margin: 0 0 12px; }
+.note-ref, .sidenotes li { scroll-margin-top: 88px; }
+.note-num { font-size: 0.8em; margin-right: 2px; }
+@media screen and (min-width: 1280px) {
+  .sidenotes.is-beside { margin: 0; padding: 0; border: 0; font-size: 13px; line-height: 1.55; }
+  .sidenotes.is-beside li { position: absolute; left: calc(100% + 32px); width: 216px; margin: 0; }
+}
 
 .note-length { color: var(--ink-3); }
 

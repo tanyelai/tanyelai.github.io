@@ -173,6 +173,13 @@ Every piece of text that differs by language lives in a pair of elements marked
 a gap. Then add it to `essays/index.html` and `sitemap.xml`. Each essay
 starts from one reading and follows the owner's own thinking from it.
 
+**Side notes.** A number in the text is a `sup.note-ref` with the id
+`ref-en-1`, and its note is the `li` with the id `note-en-1` in that language's
+`section.sidenotes`, after the bodies and before the sources. From 1280px the
+script sets the notes in the right margin; everywhere else they stay under the
+essay. A line quoted before the essay begins is a `blockquote.epigraph`, first in
+each body. See `essays/wrong-on-purpose.html`.
+
 Careful with that attribute: the toggle sets `data-lang` on `<html>`, so the CSS
 rules that hide the inactive language are descendant selectors. A bare
 `[data-lang="tr"] { display: none }` matches the root element and blanks the
