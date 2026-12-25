@@ -177,8 +177,8 @@ starts from one reading and follows the owner's own thinking from it.
 `ref-en-1`, and its note is the `li` with the id `note-en-1` in that language's
 `section.sidenotes`, after the bodies and before the sources. From 1280px the
 script sets the notes in the right margin; everywhere else they stay under the
-essay. A line quoted before the essay begins is a `blockquote.epigraph`, first in
-each body. See `essays/wrong-on-purpose.html`.
+essay. A line quoted on its own, before the essay begins or between two
+paragraphs, is a `blockquote.epigraph`. See `essays/wrong-on-purpose.html`.
 
 Careful with that attribute: the toggle sets `data-lang` on `<html>`, so the CSS
 rules that hide the inactive language are descendant selectors. A bare
