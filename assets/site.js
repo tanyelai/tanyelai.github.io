@@ -1,5 +1,6 @@
-/* Five small jobs: the theme toggle, the language toggle, the research
-   staircase's dots and band, the publication filters, and the enlarged prints.
+/* Six small jobs: the theme toggle, the language toggle, the research
+   staircase's dots and band, the publication filters, the enlarged prints, and
+   the essays' side notes.
 
    Everything degrades: with no script the site is light, the notes are in
    English, every paper in the staircase is still a link to its entry, and
@@ -235,5 +236,33 @@
       if (!event.target.closest("a")) box.close();
     });
     box.addEventListener("close", function () { big.removeAttribute("src"); });
+  }
+
+  /* Side notes. Where the page has a margin, each note moves beside the
+     sentence that carries its number, or just under the note before it when
+     the two would touch. The hidden language has no positions to measure, so
+     switching languages places the notes again. */
+  var asides = [].slice.call(document.querySelectorAll(".sidenotes"));
+  if (asides.length) {
+    var article = asides[0].closest(".article");
+    var roomy = window.matchMedia("screen and (min-width: 1280px)");
+    function beside() {
+      var top = article.getBoundingClientRect().top;
+      asides.forEach(function (aside) {
+        aside.classList.toggle("is-beside", roomy.matches);
+        if (!roomy.matches || !aside.getClientRects().length) return;
+        var floor = 0;
+        [].forEach.call(aside.querySelectorAll("li"), function (note) {
+          var ref = document.getElementById(note.id.replace("note-", "ref-"));
+          var y = Math.max(ref.getBoundingClientRect().top - top - 4, floor);
+          note.style.top = y.toFixed(1) + "px";
+          floor = y + note.offsetHeight + 20;
+        });
+      });
+    }
+    beside();
+    window.addEventListener("resize", beside);
+    new MutationObserver(beside).observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(beside);
   }
 })();
