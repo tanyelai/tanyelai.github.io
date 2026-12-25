@@ -1,24 +1,320 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    background: #f8f7f3; color: #1a1a19;
+    background: #f8f7f3;
+    color: #1a1a19;
     font-family: "Inter", system-ui, sans-serif;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 0 96px;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: 716px 484px;
   }
-  h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 104px; letter-spacing: -0.025em; line-height: 1; }
-  .kicker { margin-top: 30px; font-size: 19px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #696862; }
-  .sub { margin-top: 18px; font-size: 24px; color: #3b3b38; }
-  .rule { margin-top: 64px; width: 72px; height: 2px; background: #f09228; }
-</style></head><body>
-  <h1>Toygar Tanyel</h1>
-  <p class="kicker">Explanation &middot; Causal abstraction &middot; Philosophy of ML &middot; Cognitive science</p>
-  <p class="sub">University of Southern Denmark &middot; Promake</p>
-  <div class="rule"></div>
-</body></html>
+
+  /* Left editorial column */
+  .left {
+    padding: 50px 64px 48px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .folio {
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #78766f;
+  }
+
+  .hero {
+    margin-top: -10px;
+  }
+
+  h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 88px;
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+    color: #1a1a19;
+  }
+
+  .epigraph {
+    margin-top: 26px;
+    font-family: "Newsreader", Georgia, serif;
+    font-optical-sizing: auto;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.44;
+    color: #464540;
+  }
+
+  .foot {
+    border-top: 1px solid #e3e0d6;
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .kicker {
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #2f2f2c;
+  }
+
+  .kicker .sep {
+    color: #b8b5ab;
+    padding: 0 9px;
+  }
+
+  .affil {
+    font-size: 15.5px;
+    font-weight: 400;
+    color: #6a6963;
+  }
+
+  .affil .sep {
+    color: #b8b5ab;
+    padding: 0 7px;
+  }
+
+  /* Right data plate: the real research staircase from research.html */
+  .plate {
+    background: #f2f0e8;
+    border-left: 1px solid #e3e0d6;
+    padding: 46px 42px 44px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .plate-head {
+    display: flex;
+    align-items: center;
+    padding-left: 66px;
+    padding-right: 12px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6a6963;
+  }
+
+  .plate-arrow {
+    flex: 1;
+    height: 1px;
+    margin: 0 12px;
+    background: #d5d2c7;
+  }
+
+  .plate-svg {
+    width: 100%;
+    height: 454px;
+    display: block;
+    overflow: visible;
+  }
+
+  .plate-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 66px;
+    padding-right: 12px;
+    border-top: 1px solid #e2dfd5;
+    padding-top: 14px;
+    font-size: 11.5px;
+    color: #6a6963;
+  }
+
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .leg-dot {
+    width: 7.5px;
+    height: 7.5px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .leg-dot--lang { background: #e0812a; }
+  .leg-dot--med  { background: #5d7fb3; }
+  .leg-dot--wip  { border: 1.5px solid #e0812a; background: #f2f0e8; }
+
+  .plate-span {
+    font-variant-numeric: tabular-nums;
+    color: #7c7a73;
+  }
+</style>
+</head>
+<body>
+  <section class="left">
+    <header class="folio">tanyelai.github.io</header>
+
+    <div class="hero">
+      <h1>Toygar Tanyel</h1>
+      <p class="epigraph">What it takes to understand something,<br>and to explain it to someone else.</p>
+    </div>
+
+    <footer class="foot">
+      <p class="kicker">Interpretability<span class="sep">&middot;</span>AI safety<span class="sep">&middot;</span>Philosophy of ML</p>
+      <p class="affil">University of Southern Denmark<span class="sep">&middot;</span>Promake</p>
+    </footer>
+  </section>
+
+  <aside class="plate" aria-label="Research staircase 2022 to now">
+    <div class="plate-head">
+      <span>Applied</span>
+      <span class="plate-arrow"></span>
+      <span>Philosophy</span>
+    </div>
+
+    <svg class="plate-svg" id="stair" viewBox="0 0 400 454"></svg>
+
+    <div class="plate-foot">
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot leg-dot--lang"></span>Language</span>
+        <span class="leg-item"><span class="leg-dot leg-dot--med"></span>Medicine</span>
+        <span class="leg-item"><span class="leg-dot leg-dot--wip"></span>Now</span>
+      </div>
+      <span class="plate-span">2022&ndash;</span>
+    </div>
+  </aside>
+
+  <script>
+    /* Mirrors the .st-row entries in research.html (newest first; columns 0..5). */
+    const rows = [
+      { year: "Now",  area: "lang",  wip: true, q: [2, 3, 4, 5] },
+      { year: "2026", area: "lang",  q: [3, 5] },
+      { year: "2026", area: "lang",  q: [2, 3, 5] },
+      { year: "2026", area: "lang",  q: [2, 3, 4] },
+      { year: "2026", area: "lang",  q: [3] },
+      { year: "2026", area: "lang",  q: [2, 3, 4] },
+      { year: "2026", area: "lang",  q: [2, 3] },
+      { year: "2026", area: "med",   q: [0, 1] },
+      { year: "2026", area: "other", q: [0] },
+      { year: "2025", area: "med",   q: [1, 2] },
+      { year: "2025", area: "med",   q: [0, 1, 2] },
+      { year: "2025", area: "med",   q: [0, 1] },
+      { year: "2025", area: "med",   q: [0, 1] },
+      { year: "2025", area: "other", q: [0] },
+      { year: "2024", area: "med",   q: [1, 2] },
+      { year: "2024", area: "med",   q: [0, 2] },
+      { year: "2024", area: "lang",  q: [0, 2] },
+      { year: "2024", area: "med",   q: [0, 1] },
+      { year: "2024", area: "other", q: [0] },
+      { year: "2023", area: "med",   q: [0, 1, 2] },
+      { year: "2023", area: "med",   q: [1] },
+      { year: "2023", area: "lang",  q: [0] },
+      { year: "2022", area: "lang",  q: [0, 2] }
+    ];
+
+    const svg = document.getElementById("stair");
+    const ns = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs, text) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+
+    const colX = [70, 132.4, 194.8, 257.2, 319.6, 382];
+    const topY = 18;
+    const stepY = 19.2;
+
+    colX.forEach((x) => {
+      svg.appendChild(el("line", {
+        x1: x, y1: 6, x2: x, y2: topY + (rows.length - 1) * stepY + 12,
+        stroke: "#e1ded4", "stroke-width": 1
+      }));
+    });
+
+    let lastYear = null;
+    const pts = [];
+    rows.forEach((r, i) => {
+      const y = topY + i * stepY;
+      if (r.year !== lastYear) {
+        if (lastYear !== null) {
+          svg.appendChild(el("line", {
+            x1: 0, y1: y - stepY / 2, x2: 392, y2: y - stepY / 2,
+            stroke: "#d5d2c7", "stroke-width": 1, "stroke-dasharray": "2 3"
+          }));
+        }
+        svg.appendChild(el("text", {
+          x: 0, y: y + 4,
+          fill: r.year === "Now" ? "#b45d0c" : "#807e77",
+          "font-family": "Inter, system-ui, sans-serif",
+          "font-size": 11.5,
+          "font-weight": r.year === "Now" ? 600 : 400,
+          "font-variant-numeric": "tabular-nums"
+        }, r.year));
+        lastYear = r.year;
+      }
+      const meanX = r.q.reduce((s, c) => s + colX[c], 0) / r.q.length;
+      pts.push([meanX, y]);
+    });
+
+    const sm = pts.map((p, i) => {
+      let s = 0, w = 0;
+      for (let j = Math.max(0, i - 4); j <= Math.min(pts.length - 1, i + 4); j++) {
+        const k = Math.exp(-((j - i) * (j - i)) / 8);
+        s += k * pts[j][0];
+        w += k;
+      }
+      return [s / w, p[1]];
+    });
+
+    let d = `M${sm[0][0].toFixed(1)} ${sm[0][1].toFixed(1)}`;
+    for (let i = 0; i < sm.length - 1; i++) {
+      const p0 = sm[Math.max(i - 1, 0)];
+      const p1 = sm[i];
+      const p2 = sm[i + 1];
+      const p3 = sm[Math.min(i + 2, sm.length - 1)];
+      d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}`
+        + ` ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}`
+        + ` ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+
+    svg.appendChild(el("path", {
+      d, fill: "none",
+      stroke: "rgba(240, 146, 40, 0.19)",
+      "stroke-width": 22,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }));
+
+    const colors = { lang: "#e0812a", med: "#5d7fb3", other: "#7a7871" };
+    rows.forEach((r, i) => {
+      const y = topY + i * stepY;
+      const c = colors[r.area];
+      r.q.forEach((col) => {
+        svg.appendChild(el("circle", {
+          cx: colX[col], cy: y, r: 4.4,
+          fill: r.wip ? "#f2f0e8" : c,
+          stroke: c,
+          "stroke-width": 1.7
+        }));
+      });
+    });
+  </script>
+</body>
+</html>
