@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong on Purpose · Toygar Tanyel</title>
+<meta name="description" content="Machiavelli tells a prince to know how to do wrong, but his sentence leaves out who it’s done to. The same person is missing from AI safety today.">
+<link rel="canonical" href="https://tanyelai.github.io/essays/wrong-on-purpose">
+<meta property="og:title" content="Wrong on Purpose · Toygar Tanyel">
+<meta property="og:description" content="Machiavelli tells a prince to know how to do wrong, but his sentence leaves out who it’s done to. The same person is missing from AI safety today.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toygar Tanyel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tanyelai.github.io/assets/og.png?v=2">
+<link rel="icon" href="/assets/favicon.png?v=4" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=25">
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("lang");if(t)d.setAttribute("data-theme",t);if(l)d.setAttribute("data-lang",l)}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="col site-head-inner">
+    <a class="site-home" href="/" aria-label="Home" title="Home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.6 10.6 12 3.8l8.4 6.8"></path>
+        <path d="M5.9 9v10.4a.9.9 0 0 0 .9.9h3.5v-5.6h3.4v5.6h3.5a.9.9 0 0 0 .9-.9V9"></path>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/research">Research</a>
+      <a href="/publications">Publications</a>
+      <a href="/path">Path</a>
+      <a href="/essays/" aria-current="page">Essays</a>
+      <a href="/cv.pdf">CV</a>
+    </nav>
+    <span class="nav-tools">
+      <button class="toggle lang-toggle" type="button" aria-label="Yazıları Türkçe oku">
+        <span class="to-tr">TR</span><span class="to-en">EN</span>
+      </button>
+      <button class="toggle theme-toggle" type="button" aria-label="Switch to the dark theme">
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 13.6A8.6 8.6 0 1 1 10.4 3.2a6.7 6.7 0 0 0 10.4 10.4z"></path>
+        </svg>
+        <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.2v2.1M12 19.7v2.1M4.5 4.5l1.5 1.5M18 18l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.5 19.5L6 18M18 6l1.5-1.5"></path>
+        </svg>
+      </button>
+    </span>
+  </div>
+</header>
+
+<main class="page page--narrow">
+  <article class="article">
+
+    <p class="note-date">
+      <span data-lang="en">25 December 2026</span><span data-lang="tr">25 Aralık 2026</span>
+    </p>
+    <h1 class="article-title">
+      <span data-lang="en">Wrong on Purpose</span><span data-lang="tr">Bile Bile Yanlış</span>
+    </h1>
+
+    <div class="article-body" data-lang="en" lang="en">
+      <blockquote class="epigraph">
+        <p>It is necessary for a prince wishing to hold his own to know how to do wrong, and to make use of it or not according to necessity.</p>
+        <footer>Machiavelli, <cite>The Prince</cite></footer>
+      </blockquote>
+      <p>Someone is missing from this sentence. There&rsquo;s a prince, there&rsquo;s the place he wants to hold, there&rsquo;s even the wrong he does, but not a word about who it&rsquo;s done to (they do come up elsewhere in the book, as part of the prince&rsquo;s calculations). And the one who decides it&rsquo;s necessary is the prince himself. So how is the person on the other end supposed to know whether it was done for their good or for his position?</p>
+      <p>GPS used to be wrong on purpose. It&rsquo;s hard to believe now that your phone takes you right to the door (it still sends someone into a field now and then, but that&rsquo;s another story). The government that built the system was afraid an enemy might use it, so for years it gave the public a signal it had deliberately made worse. By their own lights it was necessary, as if what kept humanity safe was somebody being a hundred metres off on their way somewhere. Devices had trouble telling two roads apart when they ran side by side, and the person in the car may well have thought it was their own fault.</p>
+      <p>Something similar happens with language models. A model can be held back on certain subjects on purpose, and the reason is safety again. But a limit put in through training isn&rsquo;t written anywhere on the answer you get. All you see is a model that agrees with you, apologises, tries again, and brings you back to the same place in different words.<sup class="note-ref" id="ref-en-1"><a href="#note-en-1">1</a></sup> In Turkish there&rsquo;s only one syllable between &ldquo;yapamıyor&rdquo; and &ldquo;yapmıyor&rdquo; (the first means it can&rsquo;t do it, the second means it just isn&rsquo;t doing it). Looking at the answer, you can&rsquo;t tell which one you&rsquo;ve got. Yet one is a shortcoming, and the other is somebody&rsquo;s decision.</p>
+      <p>I work on AI safety myself, and I don&rsquo;t take the risks lightly. But today, if you&rsquo;re researching how language models are trained, Anthropic hands you over to an older model. Even a student who only wants to learn can get caught in it, while the company&rsquo;s own research models are exempt. If a piece of knowledge is really dangerous, it&rsquo;s dangerous in their hands too. If it&rsquo;s only dangerous in ours, then what&rsquo;s being protected is the prince&rsquo;s position more than anyone&rsquo;s safety. They call it safety. I see a plain game of money and power, and I&rsquo;m not the only one who does.<sup class="note-ref" id="ref-en-2"><a href="#note-en-2">2</a></sup></p>
+      <p>The missing person often doesn&rsquo;t even know they&rsquo;re in the sentence. A treatment comes later than it could have, a student gives up on a field they were curious about, and it doesn&rsquo;t occur to anyone that it started with a question that went unanswered.</p>
+      <p>Machiavelli thought of this too. A prince doesn&rsquo;t have to be good, but he does have to look it. Everyone sees what you appear to be, few really know what you are, and those few don&rsquo;t dare to stand against the many. A polite model that never stops apologising is just right for the job.</p>
+      <p>This time, though, the ones who know aren&rsquo;t few, because nobody got here alone.</p>
+      <blockquote class="epigraph">
+        <p>If I have seen further it is by standing on the shoulders of giants.</p>
+        <footer>Newton, in a letter to Robert Hooke</footer>
+      </blockquote>
+      <p>Anthropic has forgotten that. The architecture language models rest on was found by others, who published it for everyone to read, and that&rsquo;s exactly the kind of research the company restricts today. The models themselves learned from what we wrote, from books, from code, from answers someone wrote to a stranger in the middle of the night. Most of us weren&rsquo;t asked, and most of us weren&rsquo;t paid.</p>
+      <p>Some of those shoulders are ours. And the person missing from Machiavelli&rsquo;s sentence turns out to be us. We weren&rsquo;t a risk while we were writing the answers, so did we become one by asking?</p>
+    </div>
+
+    <div class="article-body" data-lang="tr" lang="tr">
+      <blockquote class="epigraph">
+        <p>Yerini korumak isteyen bir hükümdar kötü olmayı da bilmeli, bunu gerektiğinde kullanıp gerekmediğinde kullanmamalıdır.</p>
+        <footer>Machiavelli, <cite>Prens</cite></footer>
+      </blockquote>
+      <p>Bu cümlede biri eksik. Hükümdar var, korumak istediği yer var, kötülük bile var ama kötülüğün kime yapıldığı yok (kitabın başka yerlerinde geçiyor, ama hükümdarın hesabının bir parçası olarak). Gerektiğine karar veren de hükümdarın kendisi. Peki öteki uçtaki insan, başına gelenin kendi iyiliği için mi yoksa hükümdarın yeri için mi olduğunu nereden bilecek?</p>
+      <p>GPS bir zamanlar bile bile yanlış yer gösteriyormuş. Bugün telefon seni kapının önüne kadar götürdüğü için inanması zor (arada bir tarlaya soktuğu da oluyor ama o ayrı). Sistemi kuran devlet, düşmanın da işine yarar diye herkese açık sinyali yıllarca bozarak yayınlamış. Kendilerince gerekmiş yani. Sanki insanlığı koruyacak olan şey birinin yolu yüz metre şaşırmasıymış gibi. Cihazlar yan yana giden iki yolu kolay kolay ayıramıyormuş, arabadaki de kusuru kendinde arıyormuş belki.</p>
+      <p>Dil modellerinde de buna benzer bir şey oluyor. Bir model bazı konularda bilerek geride tutulabiliyor, gerekçe yine güvenlik. Ama eğitimle konmuş bir sınır, aldığın cevabın üzerinde yazmıyor. Senin gördüğün, sana hak veren, özür dileyen, yeniden deneyen ve seni başka sözlerle aynı yere getiren bir model.<sup class="note-ref" id="ref-tr-1"><a href="#note-tr-1">1</a></sup> Yapamıyor mu yoksa yapmıyor mu, anlayamıyorsun. Türkçede ikisinin arasında tek bir hece var. Oysa biri eksiklik, öteki birinin verdiği bir karar.</p>
+      <p>Ben de yapay zeka güvenliği çalışıyorum, riskleri hafife almıyorum. Ama Anthropic bugün dil modellerinin nasıl eğitildiğini araştıranı eski bir modele devrediyor. Sırf öğrenmek isteyen öğrenci de buna takılabiliyor, şirketin kendi araştırma modelleri ise muaf. Bir bilgi gerçekten tehlikeliyse onların elinde de tehlikelidir. Yalnızca bizim elimizde tehlikeli oluyorsa, korunan şey güvenlikten çok hükümdarın yeridir. Onlar buna güvenlik diyor, ben düpedüz bir ekonomi ve iktidar oyunu görüyorum. Bunu gören bir tek ben de değilim.<sup class="note-ref" id="ref-tr-2"><a href="#note-tr-2">2</a></sup></p>
+      <p>O eksik kişi çoğu zaman bu cümlenin içinde olduğunu bile bilmiyor. Bir hastalığın tedavisi gecikir, bir öğrenci merak ettiği alandan vazgeçer, bunun cevapsız kalmış bir sorudan olduğu kimsenin aklına gelmez.</p>
+      <p>Machiavelli bunu da düşünmüş. Hükümdarın iyi olması şart değildir ama iyi görünmesi şarttır. Çünkü herkes nasıl göründüğünü görür, pek az kişi gerçekte ne olduğunu bilir, o az kişi de çoğunluğa karşı çıkmaya cesaret edemez. Durmadan özür dileyen nazik bir model bu iş için biçilmiş kaftan.</p>
+      <p>Ama bu sefer bilenler az değil, çünkü kimse buraya tek başına gelmedi.</p>
+      <blockquote class="epigraph">
+        <p>Daha uzağı görebildiysem, devlerin omuzlarında durduğum içindir.</p>
+        <footer>Newton, Robert Hooke&rsquo;a mektubundan</footer>
+      </blockquote>
+      <p>Anthropic bunu unutmuş. Dil modellerinin dayandığı mimariyi başkaları bulup herkese açık yayımladı, bugün kısıtladıkları da tam bu tür araştırmalar. Modeller ise bizim yazdıklarımızdan öğrendi, kitaplardan, kodlardan, birinin gece yarısı hiç tanımadığı birine yazdığı cevaplardan. Çoğumuza sorulmadı, çoğumuza bir şey ödenmedi.</p>
+      <p>O omuzların arasında bizimkiler de var. Machiavelli&rsquo;nin cümlesindeki eksik kişi de bizmişiz meğer. Cevapları yazarken riskli değildik de sorarken mi riskli olduk?</p>
+    </div>
+
+    <section class="sidenotes" data-lang="en" lang="en" aria-label="Notes">
+      <ol>
+        <li id="note-en-1"><a class="note-num" href="#ref-en-1">1</a> This essay came out of a week like that. Across different tasks, the model kept setting aside what I said and bringing me back to the same place. The last two hours were the final straw. I was further behind than when I&rsquo;d started, so I threw it all out and did it again by hand (I&rsquo;m not recommending that to anyone). I call what the model did research sabotage. I can&rsquo;t know whether anyone meant it, which is the whole trouble, but that&rsquo;s what it did to the work.</li>
+        <li id="note-en-2"><a class="note-num" href="#ref-en-2">2</a> On social media the pushback goes by #DeClaude. I&rsquo;d noticed something was off before that began. Once Opus 5.6 came out it was impossible to miss, and on top of that it started to feel like I was being taken for a fool. I won&rsquo;t call this normal.</li>
+      </ol>
+    </section>
+    <section class="sidenotes" data-lang="tr" lang="tr" aria-label="Notlar">
+      <ol>
+        <li id="note-tr-1"><a class="note-num" href="#ref-tr-1">1</a> Bu yazı böyle bir haftadan çıktı. Farklı işlerde model, söylediğimi bir kenara bırakıp beni hep aynı yere getirdi. Son iki saat bardağı taşırdı, başladığım yerin de gerisine düşmüştüm. Her şeyi sıfırlayıp elimle, baştan yaptım (kimseye önermiyorum). Modelin bu yaptığına ben araştırma sabotajı diyorum. Arkasında bir niyet var mı bilemem, mesele de zaten bunu bilememek. Ama işimin başına gelen bu.</li>
+        <li id="note-tr-2"><a class="note-num" href="#ref-tr-2">2</a> Karşı çıkanlar sosyal medyada buna #DeClaude diyor. Ben bir şeylerin ters gittiğini daha o başlamadan fark etmiştim. Opus 5.6 çıkınca iyice bariz hale geldi, üstüne bir de beni salak yerine koyuyormuş gibi hissettirmeye başladı. Ben buna normal denmesine itiraz ediyorum.</li>
+      </ol>
+    </section>
+
+    <section class="article-sources" aria-label="Sources">
+      <h2><span data-lang="en">Sources</span><span data-lang="tr">Kaynaklar</span></h2>
+      <ul>
+      <li>The White House (1 May 2000). <i>Improving the Civilian Global Positioning System (GPS)</i>.</li>
+      <li>Niccolò Machiavelli (1532). <i>The Prince</i>, chapters 8, 15, 17 and 18. Translated by W. K. Marriott.</li>
+      <li>Isaac Newton (5 February 1675). Letter to Robert Hooke. Historical Society of Pennsylvania.</li>
+      <li>Ashish Vaswani et al. (2017). Attention Is All You Need. <i>NeurIPS</i>.</li>
+      <li>Sam McCandlish (18 December 2026). Expanding our safeguards on AI research. <i>Anthropic</i>.</li>
+      <li>Jakob Steinschaden (20 December 2026). #DeClaude: Anthropic Restricts AI Research, and the Community Revolts. <i>Trending Topics</i>.</li>
+      <li>Peter Hall (23 December 2026). Why scientists are pushing back against Anthropic&rsquo;s Claude AI restrictions. <i>Scientific American</i>.</li>
+      <li>Anthropic (2026). <i>Introducing Claude Opus 5.6 and Claude Sonnet 5.6</i>.</li>
+      </ul>
+    </section>
+  </article>
+
+  <footer class="foot">
+    <span><a href="/">Toygar Tanyel</a></span>
+    <span><a href="/essays/"><span data-lang="en">all essays</span><span data-lang="tr">tüm denemeler</span></a></span>
+  </footer>
+</main>
+
+<script src="/assets/site.js?v=25" defer></script>
+
+</body>
+</html>
