@@ -39,7 +39,7 @@ order inside a year does not break it. AI safety and AI security are separate
 fields: *AI safety* marks *Routing subspaces*, *The open-box fallacy* and the
 self-report paper in progress, and security gets a column of its own when a
 paper's subject is an attack or a defence against one. *Philosophy* is one
-column, since "of mind" and "of ML" would split three papers in two. A dot's
+column, since "of mind" and "of AI" would split three papers in two. A dot's
 colour is the paper's area, what its models work on: *Language*, *Medicine*,
 or grey for the other work. The pale band runs through the middle of each
 row's dots, averaged over its neighbours, and follows where the work sits.

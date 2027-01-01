@@ -176,7 +176,7 @@
     </div>
 
     <footer class="foot">
-      <p class="kicker">Interpretability<span class="sep">&middot;</span>AI safety<span class="sep">&middot;</span>Philosophy of ML</p>
+      <p class="kicker">Interpretability<span class="sep">&middot;</span>AI safety<span class="sep">&middot;</span>Philosophy of AI</p>
       <p class="affil">University of Southern Denmark<span class="sep">&middot;</span>Promake</p>
     </footer>
   </section>
@@ -203,6 +203,7 @@
   <script>
     /* Mirrors the .st-row entries in research.html (newest first; columns 0..5). */
     const rows = [
+      { year: "Now",  area: "lang",  wip: true, q: [5] },
       { year: "Now",  area: "lang",  wip: true, q: [2, 3, 4, 5] },
       { year: "2026", area: "lang",  q: [3, 5] },
       { year: "2026", area: "lang",  q: [2, 3, 5] },
@@ -239,7 +240,7 @@
 
     const colX = [70, 132.4, 194.8, 257.2, 319.6, 382];
     const topY = 18;
-    const stepY = 19.2;
+    const stepY = 18.4;
 
     colX.forEach((x) => {
       svg.appendChild(el("line", {
