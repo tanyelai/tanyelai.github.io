@@ -238,6 +238,102 @@
     box.addEventListener("close", function () { big.removeAttribute("src"); });
   }
 
+  /* Gallery frames on /seen open in a native <dialog> at full resolution,
+     with caption, date, EXIF metadata, keyboard arrows and touch swipe.
+     Without script each frame is still a plain link to its full-size JPEG. */
+  var gLinks = [].slice.call(document.querySelectorAll(".frame-open"));
+  if (gLinks.length && typeof HTMLDialogElement === "function") {
+    var gBox = document.createElement("dialog");
+    gBox.className = "lightbox lightbox--gallery";
+    gBox.setAttribute("aria-label", "Photograph");
+    gBox.innerHTML =
+      '<div class="gallery-stage">' +
+        '<figure class="gallery-figure" tabindex="-1"><img alt="">' +
+          '<figcaption class="gallery-bar">' +
+            '<span class="gallery-caption"></span>' +
+            '<span class="gallery-sub"><span class="gallery-meta"></span><span class="gallery-count"></span></span>' +
+          '</figcaption>' +
+        '</figure>' +
+        '<button class="gallery-btn gallery-btn--prev" type="button" aria-label="Previous photograph">\u2039</button>' +
+        '<button class="gallery-btn gallery-btn--next" type="button" aria-label="Next photograph">\u203a</button>' +
+        '<button class="gallery-btn gallery-btn--close" type="button" aria-label="Close">\u00d7</button>' +
+      '</div>';
+    document.body.appendChild(gBox);
+
+    var gStage = gBox.querySelector(".gallery-stage");
+    var gFig = gBox.querySelector(".gallery-figure");
+    var gImg = gBox.querySelector("img");
+    var gCap = gBox.querySelector(".gallery-caption");
+    var gMeta = gBox.querySelector(".gallery-meta");
+    var gCount = gBox.querySelector(".gallery-count");
+    var current = -1;
+
+    function preload(idx) {
+      var n = gLinks.length;
+      var target = gLinks[(idx + n) % n];
+      if (!target) return;
+      var pre = new Image();
+      pre.src = target.getAttribute("href");
+    }
+
+    function showFrame(idx) {
+      var n = gLinks.length;
+      current = (idx + n) % n;
+      var link = gLinks[current];
+      var fig = link.closest("figure");
+      var thumb = link.querySelector("img");
+      var cap = fig.querySelector("figcaption");
+      gImg.src = link.getAttribute("href");
+      gImg.alt = thumb ? thumb.alt : "";
+      gCap.textContent = cap ? cap.textContent : "";
+      var bits = [];
+      var dt = fig.getAttribute("data-date");
+      var ex = fig.getAttribute("data-exif");
+      if (dt) bits.push(dt);
+      if (ex) bits.push(ex);
+      gMeta.textContent = bits.join(" \u00b7 ");
+      gCount.textContent = (current + 1) + " / " + n;
+      preload(current + 1);
+      preload(current - 1);
+    }
+
+    gLinks.forEach(function (link, idx) {
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showFrame(idx);
+        if (!gBox.open) gBox.showModal();
+        gFig.focus();
+      });
+    });
+
+    gBox.querySelector(".gallery-btn--prev").addEventListener("click", function () { showFrame(current - 1); });
+    gBox.querySelector(".gallery-btn--next").addEventListener("click", function () { showFrame(current + 1); });
+    gBox.querySelector(".gallery-btn--close").addEventListener("click", function () { gBox.close(); });
+
+    gBox.addEventListener("click", function (event) {
+      if (event.target === gBox || event.target === gStage) gBox.close();
+    });
+
+    gBox.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); showFrame(current + 1); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); showFrame(current - 1); }
+    });
+
+    var touchX = null;
+    gStage.addEventListener("touchstart", function (event) {
+      if (event.touches.length === 1) touchX = event.touches[0].clientX;
+    }, { passive: true });
+    gStage.addEventListener("touchend", function (event) {
+      if (touchX === null || event.changedTouches.length !== 1) return;
+      var dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 42) showFrame(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    gBox.addEventListener("close", function () { gImg.removeAttribute("src"); });
+  }
+
   /* Side notes. Where the page has a margin, each note moves beside the
      sentence that carries its number, or just under the note before it when
      the two would touch. The hidden language has no positions to measure, so

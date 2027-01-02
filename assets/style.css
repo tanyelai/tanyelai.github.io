@@ -1300,3 +1300,252 @@ html:has(.lightbox[open]) { overflow: hidden; }
   box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.5); }
 :root[data-theme="dark"] .print img { filter: saturate(.75) contrast(.95) sepia(.14) brightness(.9); }
 @media (prefers-reduced-motion: reduce) { .print, .print img { transition: none; } }
+
+/* ---------- quiet footer link ---------- */
+
+.foot-links { display: inline-flex; align-items: center; }
+.foot-sep { padding: 0 8px; color: var(--ink-4); }
+.foot-links a[aria-current="page"] { color: var(--ink); }
+
+/* ---------- photography gallery (/seen) ----------
+   Justified rows that keep every photograph's natural aspect ratio without
+   cropping. Flex-grow and flex-basis scale by --ar (width / height), so each
+   row lands at a single shared height while panoramic frames get their room.
+   The pseudo-element absorbs leftover width on the final row. */
+
+.photo-epigraph {
+  margin: 18px 0 0;
+  padding-left: 16px;
+  border-left: 1.5px solid var(--hairline);
+}
+
+.photo-epigraph p {
+  margin: 0;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.photo-epigraph footer {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.gallery {
+  --row-h: 235px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 44px;
+}
+
+.gallery::after {
+  content: "";
+  flex: 9999 1 0;
+}
+
+.frame {
+  position: relative;
+  flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row-h));
+  margin: 0;
+  overflow: hidden;
+  background: var(--tint);
+  border-radius: 2px;
+}
+
+.frame-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.frame-open:hover img,
+.frame-open:focus-visible img { transform: scale(1.018); }
+
+.frame-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+/* Locked diptych / triptych pairs: tighter inner seam (3px vs 10px gallery
+   gutter) and one shared flex unit so before/after shots stay together. */
+.pair {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row-h));
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.pair > .frame {
+  flex: calc(var(--ar) * 100) 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .gallery { --row-h: 190px; gap: 8px; margin-top: 36px; }
+}
+
+@media (max-width: 560px) {
+  .gallery { --row-h: 150px; gap: 6px; margin-top: 28px; }
+  .pair { gap: 2px; }
+  .pair--wide { flex-direction: column; flex-basis: 100%; }
+  .pair--wide > .frame { flex: 0 0 auto; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame img { transition: none; }
+  .frame-open:hover img, .frame-open:focus-visible img { transform: none; }
+}
+
+/* Gallery lightbox: neutral dark room so colours stay true, full resolution
+   on demand, with keyboard / button / swipe stepping. */
+.lightbox--gallery {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.lightbox--gallery::backdrop {
+  background: rgba(14, 14, 13, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.gallery-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 48px 68px 28px;
+}
+
+.gallery-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  animation: gallery-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gallery-figure:focus { outline: none; }
+
+.gallery-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(88vw, 1480px);
+  max-height: calc(100dvh - 132px);
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.gallery-bar {
+  margin-top: 14px;
+  text-align: center;
+  max-width: min(680px, 88vw);
+}
+
+.gallery-caption {
+  display: block;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: #f2f1ec;
+}
+
+.gallery-caption:empty { display: none; }
+
+.gallery-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #a6a59e;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-count { color: #7e7d77; }
+
+.gallery-btn {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(20, 20, 19, 0.55);
+  color: #ecebe6;
+  font: 22px/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.gallery-btn:hover, .gallery-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.gallery-btn--close { top: 18px; right: 20px; font-size: 20px; }
+.gallery-btn--prev  { top: 50%; left: 18px; transform: translateY(-50%); }
+.gallery-btn--next  { top: 50%; right: 18px; transform: translateY(-50%); }
+
+@keyframes gallery-in { from { opacity: 0; transform: scale(0.985); } }
+
+@media (max-width: 700px) {
+  .gallery-stage { padding: 54px 14px 24px; }
+  .gallery-figure img { max-width: 94vw; max-height: calc(100dvh - 150px); }
+  .gallery-btn--prev, .gallery-btn--next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .gallery-btn--prev { left: 16px; }
+  .gallery-btn--next { right: 16px; }
+  .gallery-btn--close { top: 12px; right: 12px; width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-figure { animation: none; }
+}

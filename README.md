@@ -8,16 +8,19 @@ index.html            the front page: who, the bio, the latest news
 research.html         the research staircase, then the papers grouped by area
 publications.html     every paper, newest first, filterable; links the PDF
 path.html             study, research and industry in lanes; news; mentoring and teaching
+seen.html             "World through my eyes" gallery, generated from data/photos.json
 cv.pdf                the CV: education, positions, the full record
 publications.pdf      the complete publication list as a document
 essays/               short essays, each in English and Turkish
 notes/                redirects from the old /notes/ addresses to /essays/
 assets/style.css      the whole design system
-assets/site.js        toggles, the staircase's dots and band, the publication filters
+assets/site.js        toggles, the staircase's dots and band, the publication filters, lightboxes
 assets/og.png         social card, regenerated from scripts/og.html
 assets/photos/        the prints beside the bio, 640px wide
-scripts/              Scholar refresher, social card source, local preview server
+assets/gallery/       photographs for /seen: lossless full/ JPEGs and WebP thumb/s
+scripts/              Scholar refresher, gallery builder, social card source, local preview server
 data/scholar.json     last verified citation figures
+data/photos.json      gallery manifest (order, captions, EXIF, show flag)
 ```
 
 ## Design
@@ -184,6 +187,21 @@ Careful with that attribute: the toggle sets `data-lang` on `<html>`, so the CSS
 rules that hide the inactive language are descendant selectors. A bare
 `[data-lang="tr"] { display: none }` matches the root element and blanks the
 whole page.
+
+**A new photograph.** Put the file through the gallery script:
+
+```sh
+python3 scripts/build_gallery.py --add path/to/photo.jpg --caption "Morning light"
+```
+
+It copies the original untouched into `assets/gallery/full/`, writes a 1600px
+sharp WebP thumbnail into `assets/gallery/thumb/`, prepends an entry to
+`data/photos.json` and regenerates `seen.html`. To hide a frame, edit a
+caption, reorder the wall or lock related before/after frames side by side
+(give consecutive entries the same `"pair"` key), edit `data/photos.json` and
+run `python3 scripts/build_gallery.py` (add `--prune` to delete the image files
+of entries marked `"show": false`). `/seen` is kept out of the main
+navigation on purpose and linked quietly from the bio and the footer.
 
 **Colour or type.** Everything is a custom property at the top of
 `assets/style.css`: `:root` for light, `:root[data-theme="dark"]` for dark,
