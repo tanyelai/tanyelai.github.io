@@ -28,7 +28,7 @@ OUT_PATH = os.path.join(ROOT, "seen.html")
 FULL_DIR = os.path.join(ROOT, "assets", "gallery", "full")
 THUMB_DIR = os.path.join(ROOT, "assets", "gallery", "thumb")
 
-ASSET_VERSION = 26
+ASSET_VERSION = 27
 THUMB_MAX_EDGE = 1600
 THUMB_QUALITY = 90
 

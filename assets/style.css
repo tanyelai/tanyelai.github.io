@@ -1190,72 +1190,75 @@ a.st-label::after { content: ""; position: absolute; inset: 0; }
    a strip under the paragraph, one per side. */
 .with-prints { position: relative; }
 .with-prints > p { margin-bottom: 1.05em; }
-.prints { display: flex; justify-content: center; align-items: center; margin: 14px 0 22px; }
+.prints { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 16px 0 26px; }
 .print {
-  position: relative; flex: none; width: min(132px, 29vw); margin: 0 -8px;
-  padding: 6px 6px 24px; background: #fbfaf6;
+  position: relative; flex: none; width: clamp(102px, 27vw, 152px); margin: 0;
+  padding: 6px 6px 26px; background: #fbfaf6;
   box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 24px rgba(0,0,0,.13);
   transform: rotate(var(--r));
   transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
 }
-.prints--left .print { width: min(104px, 23vw); }
-.print--tall { width: min(102px, 23vw); }
+.print--tall { width: clamp(92px, 23vw, 126px); }
 .print img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  object-position: var(--pos, 50% 50%);
   filter: saturate(.8) contrast(.95) sepia(.14); transition: filter .35s; }
 .print--tall img { aspect-ratio: 3 / 4; }
 .print figcaption { position: absolute; left: 6px; right: 6px; bottom: 4px; text-align: center;
   font: italic 12px/1.2 var(--serif); color: #6a6963;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1279px) {
-  .print { padding-bottom: 30px; }
-  .print figcaption { white-space: normal; font-size: 10px; line-height: 1.15; }
+  .print { padding-bottom: 28px; }
+  .print figcaption { white-space: normal; font-size: 11px; line-height: 1.2; bottom: 5px; }
+}
+@media (max-width: 480px) {
+  .prints { gap: 6px; }
+  .print figcaption { font-size: 10px; line-height: 1.15; }
 }
 .print:hover { transform: rotate(0deg) scale(1.08); z-index: 5;
   box-shadow: 0 2px 4px rgba(0,0,0,.1), 0 18px 40px rgba(0,0,0,.18); }
 .print:hover img { filter: none; }
 
+/* Each group of prints has a small label, like the tab on a folder. */
+.prints-label {
+  flex: 0 0 100%; margin: 0 0 2px; text-align: center; white-space: nowrap;
+  font: 500 10.5px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Below 1280px, SDU and the 2x2 Denmark grid share one balanced row at the
+   same print scale as the campus strips underneath. */
+@media (max-width: 1279px) {
+  .with-prints--pair {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    column-gap: clamp(14px, 4vw, 32px);
+  }
+  .with-prints--pair > p { flex: 0 0 100%; }
+  .with-prints--pair .prints { flex: 0 1 auto; margin: 16px 0 26px; }
+  .with-prints--pair .prints--left { flex-direction: column; gap: 8px; }
+  .with-prints--pair .prints--left .prints-label { flex: 0 0 auto; margin: 0; }
+  .with-prints--pair .print--tall { width: clamp(94px, 24vw, 134px); padding-bottom: 34px; }
+  .prints--grid {
+    display: grid; grid-template-columns: repeat(2, clamp(94px, 24vw, 136px));
+    gap: 8px; justify-items: center;
+  }
+  .prints--grid .prints-label { grid-column: 1 / -1; margin-bottom: 0; }
+  .prints--grid .print { width: 100%; padding-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .prints--grid { gap: 6px; }
+  .with-prints--pair .print--tall { padding-bottom: 32px; }
+}
+
 @media (min-width: 1280px) {
   .prints { display: block; position: absolute; top: 0; width: 250px; height: 100%; margin: 0; }
   .prints--left  { right: calc(100% + 40px); }
   .prints--right { left: calc(100% + 40px); }
-  .print, .prints--left .print { display: block; position: absolute; left: var(--x); top: var(--y);
+  .print { display: block; position: absolute; left: var(--x); top: var(--y);
     margin: 0; width: 186px; padding: 7px 7px 26px; }
   .print--tall { width: 158px; }
-}
-
-/* The Denmark pair sits beside the research paragraph. On narrow screens its
-   two sides share one strip. */
-@media (max-width: 1279px) {
-  .with-prints--pair { display: flex; flex-wrap: wrap; justify-content: center; }
-  .with-prints--pair > p { flex: 0 0 100%; }
-  .with-prints--pair .prints { margin: 14px 2px 22px; }
-  .with-prints--pair { align-items: flex-start; }
-  .with-prints--pair .prints--left  { flex: 0 0 36%; }
-  .with-prints--pair .prints--right { flex: 0 0 60%; }
-  .with-prints--pair .prints-label { white-space: normal; }
-  .with-prints--pair .print { width: min(104px, 23vw); }
-  .with-prints--pair .print--tall { width: min(96px, 22vw); padding-bottom: 38px; }
-}
-
-/* Each group of prints has a small label, like the tab on a folder. */
-.prints { flex-wrap: wrap; }
-.prints-label {
-  flex: 0 0 100%; margin: 0 0 8px; text-align: center; white-space: nowrap;
-  font: 500 10.5px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--ink-3);
-}
-@media (min-width: 1280px) {
   .prints-label { position: absolute; left: var(--x); top: var(--y); margin: 0; text-align: left; }
   .prints-label::after { content: ""; display: inline-block; width: 28px; height: 1px;
     margin-left: 9px; vertical-align: middle; background: var(--hairline); }
-}
-
-/* A group can be a small two-by-two grid instead of a scatter. */
-.print img { object-position: var(--pos, 50% 50%); }
-.prints--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 4px; justify-items: center; }
-.prints--grid .prints-label { grid-column: 1 / -1; }
-.prints--grid .print { width: 100%; margin: 0; }
-@media (min-width: 1280px) {
   .prints--grid { display: block; }
   .prints--grid .print { width: 124px; padding: 5px 5px 21px; }
   .prints--grid .print figcaption { font-size: 11px; bottom: 3px; }
